@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cubyn, un minimum facturé et des collectes à étaler — Gildas Frémont</title>
+  <meta name="description" content="Un exercice de recrutement chez un logisticien e-commerce, en 2017 : dire le minimum facturé avant la validation plutôt que sur la facture, et signaler les créneaux de collecte chargés plutôt que les fermer.">
+  <link rel="canonical" href="https://gildas.fyi/portfolio/cubyn">
+  <link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio/cubyn">
+  <link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio/cubyn">
+  <link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/portfolio/cubyn">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Cubyn, un minimum facturé et des collectes à étaler — Gildas Frémont">
+  <meta property="og:description" content="Un exercice de recrutement chez un logisticien e-commerce, en 2017 : dire le minimum facturé avant la validation plutôt que sur la facture, et signaler les créneaux de collecte chargés plutôt que les fermer.">
+  <meta property="og:url" content="https://gildas.fyi/portfolio/cubyn">
+  <meta property="og:image" content="https://gildas.fyi/img/og.png">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="theme-color" content="#fafcf9">
+  <link rel="preload" href="/CalSansUI-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/favicon-180.png">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/portfolio/cas.css">
+  <style>
+.cs-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; align-items: start; margin: 2rem 0 !important; }
+.cs-pair figure { margin: 0 !important; }
+.cs-terms { margin: 1.5rem 0 2rem; max-width: 40em; display: grid; grid-template-columns: max-content 1fr; gap: 0.5rem 1.25rem; font-size: 14.5px; line-height: 1.5; }
+.cs-terms dt { font-weight: 600; color: var(--black); }
+.cs-terms dd { margin: 0; color: var(--mid); }
+.cs-ask { margin: 1.5rem 0 2rem; max-width: 36em; padding-left: 1rem; border-left: 2px solid rgb(var(--pf-accent)); list-style: none; }
+.cs-ask li { font-size: 15.5px; color: var(--dark); padding: 0.2rem 0; }
+@media (max-width: 600px) { .cs-pair, .cs-terms { grid-template-columns: 1fr; } .cs-terms dd { margin-bottom: 0.5rem; } }
+</style>
+</head>
+<body>
+<script>
+(function(){var b=document.body;if(!b)return;if(document.fonts&&document.fonts.check('1em "Cal Sans UI"')){b.classList.add('fonts-instant')}else{var t=setTimeout(function(){b.classList.add('fonts-loaded')},200);if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){clearTimeout(t);b.classList.add('fonts-loaded')})}else{b.classList.add('fonts-loaded')}}})();
+</script>
+
+<div class="container article-page pf-page pf-cubyn">
+
+  <nav class="lang-toggle">
+    <a href="/portfolio">← Portfolio</a>
+  </nav>
+
+  <article>
+    <header class="article-page-header">
+      <p class="pf-kicker pf-crumb"><a href="/portfolio">Portfolio</a> · Cubyn, septembre et octobre 2017</p>
+      <h1>Chez un logisticien, annoncer le minimum facturé avant la validation, et étaler les collectes en disant pourquoi un créneau est chargé</h1>
+      <p class="article-page-subtitle">Deux problèmes posés par le CTO pendant un recrutement, cinq écrans pour y répondre</p>
+      <p class="article-meta">Septembre et octobre 2017 · exercice de recrutement pour un poste de product manager senior · maquettes Sketch</p>
+    </header>
+
+    <div class="article-body">
+
+      <p>Cubyn fait la logistique de marchands en ligne. Pour envoyer ses commandes, le marchand programme une collecte&nbsp;: une adresse, un volume, un créneau, et un coursier passe prendre les colis. En septembre 2017, j'ai candidaté à un poste de product manager senior. Après un premier appel, le CTO m'a confié un exercice, que j'ai résumé ainsi le lendemain&nbsp;:</p>
+
+      <ul class="cs-ask">
+        <li>avertir lorsqu'il y a un minimum facturé dans certaines zones&nbsp;;</li>
+        <li>améliorer la répartition des commandes dans la journée.</li>
+      </ul>
+
+      <p>Plutôt que de multiplier les allers-retours pendant un week-end, j'ai posé des hypothèses sur ce que je ne savais pas, et je les ai dites en présentant les écrans.</p>
+
+      <h2>Le minimum facturé, annoncé deux fois avant la validation</h2>
+
+      <p>Dans certaines zones, une collecte coûte au moins 20&nbsp;€, quel que soit le nombre de colis. Découvert sur la facture, ce minimum devient une réclamation. Le formulaire le dit à deux moments. Dès que l'adresse est saisie, une ligne prévient&nbsp;: «&nbsp;À cette adresse les frais de services sont de 20&nbsp;€ minimum&nbsp;». Au moment de valider, le calcul de cette collecte-là s'affiche, 4&nbsp;€ de frais et donc 16&nbsp;€ de surfacturation, avec une case à cocher pour l'accepter. Le marchand ne paie rien qu'il n'ait vu écrit.</p>
+
+      <div class="cs-pair">
+        <figure class="pf-piece">
+          <img src="/img/portfolio/cubyn-surfacturation.jpg" alt="Formulaire « Programmer une collecte de 4 colis » : l'adresse à Mantes-la-Jolie, puis un encadré qui annonce des frais de 20 € minimum à cette adresse, des frais de 4 € pour cette collecte, et une case cochée « Accepter une surfacturation de 16 € de frais de service pour cette collecte », puis le volume et le créneau" width="800" height="1385" loading="lazy">
+          <figcaption>À la validation, le calcul de cette collecte et la surfacturation à accepter.</figcaption>
+        </figure>
+        <figure class="pf-piece">
+          <img src="/img/portfolio/cubyn-creneau.jpg" alt="Le même formulaire, sur un autre choix de créneau : deux créneaux portent la mention « Créneau compliqué », et sous la liste, une phrase en bleu : « Ce créneau est déjà très réservé : en programmant votre collecte à un autre moment vous facilitez la vie et le travail de nos coursiers »" width="800" height="1385" loading="lazy">
+          <figcaption>Un créneau chargé reste ouvert, avec la raison de le préférer à un autre.</figcaption>
+        </figure>
+      </div>
+
+      <h2>Les créneaux chargés, signalés plutôt que fermés</h2>
+
+      <p>Les collectes se concentrent sur les mêmes heures. Fermer un créneau plein obligerait le marchand à revenir plus tard, ou à abandonner. Dans la liste, les créneaux chargés portent la mention «&nbsp;Créneau compliqué&nbsp;», et celui qui en choisit un lit pourquoi&nbsp;: «&nbsp;Ce créneau est déjà très réservé&nbsp;: en programmant votre collecte à un autre moment vous facilitez la vie et le travail de nos coursiers&nbsp;». Le choix reste au marchand.</p>
+
+      <figure class="pf-piece">
+        <img src="/img/portfolio/cubyn-prix.jpg" alt="Une liste déroulante de créneaux de collecte pour le lundi 2 octobre : « 12:00 - 14:00 - Expédition dans la journée », trois créneaux sans mention, puis « 16:00 - 18:00 - Majoration de 10 € »" width="1022" height="742" loading="lazy">
+        <figcaption>Une variante par le prix, dans la liste des créneaux&nbsp;: un avantage pour le créneau de midi, une majoration pour celui de fin de journée.</figcaption>
+      </figure>
+
+      <h2>Ce que ça a donné</h2>
+
+      <p>J'ai présenté ces propositions au CTO début octobre 2017. Je ne sais pas ce que Cubyn en a fait dans son produit. Les noms et les adresses des écrans sont inventés.</p>
+
+    </div>
+  </article>
+
+    <nav class="pf-nav">
+      <a href="/portfolio/convey"><small>← Précédent</small>Convey</a>
+      <a class="next" href="/portfolio"><small>Tous les cas →</small>Portfolio</a>
+    </nav>
+
+  <footer id="contact" class="footer-contact contact">
+    <a href="https://cal.com/gildas/15min?overlayCalendar=true&amp;layout=column_view" target="_blank" rel="noopener" class="header-name"><span class="avatar-wrap"><img src="/img/gildas.jpg" alt="" class="avatar" width="14" height="14"></span> <div class="header-name-text"><h2>Gildas Frémont</h2><span class="footer-rdv no-print">Prendre rendez-vous</span></div></a>
+    <div class="footer-links">
+      <a href="/cv-gildas-fremont.pdf" target="_blank" rel="noopener" class="no-print footer-glow-rainbow">Télécharger CV (pdf)</a>
+      <span class="footer-link-row" style="--glow:37,211,102">
+        <a href="https://wa.me/33660247171" target="_blank" rel="noopener" class="contact-tel">WhatsApp</a>
+        <button class="copy-btn" data-copy="tel" aria-label="Copier le lien WhatsApp"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><rect x="4" y="4" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.2"/><path d="M8 4V2.5A1.5 1.5 0 006.5 1h-4A1.5 1.5 0 001 2.5v4A1.5 1.5 0 002.5 8H4" stroke="currentColor" stroke-width="1.2"/></svg></button>
+      </span>
+      <span class="footer-link-row" style="--glow:10,102,194">
+        <a href="https://linkedin.com/in/gildasfremont" target="_blank" rel="noopener">LinkedIn</a>
+        <button class="copy-btn" data-copy="linkedin" aria-label="Copier le lien LinkedIn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><rect x="4" y="4" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.2"/><path d="M8 4V2.5A1.5 1.5 0 006.5 1h-4A1.5 1.5 0 001 2.5v4A1.5 1.5 0 002.5 8H4" stroke="currentColor" stroke-width="1.2"/></svg></button>
+      </span>
+      <span class="footer-link-row" style="--glow:220,50,50">
+        <a href="#" data-u="gildas.fremont" data-d="gmail.com" class="contact-email">Email</a>
+        <button class="copy-btn" data-copy="email" aria-label="Copier l'email"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><rect x="4" y="4" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.2"/><path d="M8 4V2.5A1.5 1.5 0 006.5 1h-4A1.5 1.5 0 001 2.5v4A1.5 1.5 0 002.5 8H4" stroke="currentColor" stroke-width="1.2"/></svg></button>
+      </span>
+      <a href="https://x.com/legildas" target="_blank" rel="noopener" style="--glow:80,80,80">X</a>
+    </div>
+  </footer>
+
+</div>
+<script src="/script.js"></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

@@ -174,6 +174,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio/getpro"/>
   </url>
   <url>
+    <loc>https://gildas.fyi/portfolio/convey</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio/convey"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio/convey"/>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/portfolio/cubyn</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio/cubyn"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio/cubyn"/>
+  </url>
+  <url>
     <loc>https://gildas.fyi/experimental</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/experimental"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/experimental"/>

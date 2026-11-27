@@ -19,7 +19,7 @@ Il trouve le vrai problème, conçoit la bonne solution et la livre avec l'équi
 - zoneadsl.com (directeur produit, 2019–2020) — 1,2 M visiteurs/mois. Refonte des parcours d'acquisition et du CMS. Architecture d'information encore utilisée aujourd'hui. Racheté par hipto (2026).
 
 ## Portfolio
-Seize cas de travail produit, 2014 à 2026, une page par cas avec les pièces qui en restent. Listing : https://gildas.fyi/portfolio (en anglais : https://gildas.fyi/en/portfolio)
+Dix-huit cas de travail produit, 2014 à 2026, une page par cas avec les pièces qui en restent. Listing : https://gildas.fyi/portfolio (en anglais : https://gildas.fyi/en/portfolio)
 - Écrire les règles de l'impersonation, le mécanisme par lequel un administrateur agit au nom d'un salarié, que dix-huit produits RH utilisaient sans les connaître : https://gildas.fyi/portfolio/impersonation
 - Une demande de formation hors catalogue : l'arbre des choix écrit à côté de chaque écran, et une modale retirée d'un parcours déjà dessiné : https://gildas.fyi/portfolio/formation
 - Le menu d'une suite RH de dix-huit produits, traité comme un système et non comme une liste : https://gildas.fyi/portfolio/navigation
@@ -36,6 +36,8 @@ Seize cas de travail produit, 2014 à 2026, une page par cas avec les pièces qu
 - Cinq entretiens pour trouver, derrière l'interface d'un logiciel de conformité santé qui résistait aux correctifs, l'organisation qui la produisait : https://gildas.fyi/portfolio/ubaq
 - Refaire l'espace client de mon assureur à partir d'une seule règle, et garder la vente croisée comme une fonctionnalité : https://gildas.fyi/portfolio/luko
 - Repositionner un cabinet de recrutement vers les dirigeants, en prototypant le site avec les vraies données du cabinet : https://gildas.fyi/portfolio/getpro
+- Dessiner l'espace entreprise d'une plateforme de talks vidéo, après avoir fixé les mots et les rôles du produit : https://gildas.fyi/portfolio/convey
+- Chez un logisticien, annoncer le minimum facturé avant la validation, et étaler les collectes en disant pourquoi un créneau est chargé : https://gildas.fyi/portfolio/cubyn
 
 ## Projets expérimentaux
 Outils construits avec Claude Code pour ses propres problèmes, chacun avec un dossier complet en Markdown. Index : https://gildas.fyi/experimental/llms.txt (en anglais : https://gildas.fyi/en/experimental/llms.txt)

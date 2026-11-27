@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cubyn, a minimum charge and pickups to spread out — Gildas Frémont</title>
+  <meta name="description" content="A hiring exercise at an e-commerce logistics company, in 2017: state the minimum charge before confirmation rather than on the invoice, and flag busy pickup slots rather than close them.">
+  <link rel="canonical" href="https://gildas.fyi/en/portfolio/cubyn">
+  <link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio/cubyn">
+  <link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio/cubyn">
+  <link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/portfolio/cubyn">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Cubyn, a minimum charge and pickups to spread out — Gildas Frémont">
+  <meta property="og:description" content="A hiring exercise at an e-commerce logistics company, in 2017: state the minimum charge before confirmation rather than on the invoice, and flag busy pickup slots rather than close them.">
+  <meta property="og:url" content="https://gildas.fyi/en/portfolio/cubyn">
+  <meta property="og:image" content="https://gildas.fyi/img/og.png">
+  <meta property="og:locale" content="en_GB">
+  <meta name="theme-color" content="#fafcf9">
+  <link rel="preload" href="/CalSansUI-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/favicon-180.png">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/portfolio/cas.css">
+  <style>
+.cs-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; align-items: start; margin: 2rem 0 !important; }
+.cs-pair figure { margin: 0 !important; }
+.cs-terms { margin: 1.5rem 0 2rem; max-width: 40em; display: grid; grid-template-columns: max-content 1fr; gap: 0.5rem 1.25rem; font-size: 14.5px; line-height: 1.5; }
+.cs-terms dt { font-weight: 600; color: var(--black); }
+.cs-terms dd { margin: 0; color: var(--mid); }
+.cs-ask { margin: 1.5rem 0 2rem; max-width: 36em; padding-left: 1rem; border-left: 2px solid rgb(var(--pf-accent)); list-style: none; }
+.cs-ask li { font-size: 15.5px; color: var(--dark); padding: 0.2rem 0; }
+@media (max-width: 600px) { .cs-pair, .cs-terms { grid-template-columns: 1fr; } .cs-terms dd { margin-bottom: 0.5rem; } }
+</style>
+</head>
+<body>
+<script>
+(function(){var b=document.body;if(!b)return;if(document.fonts&&document.fonts.check('1em "Cal Sans UI"')){b.classList.add('fonts-instant')}else{var t=setTimeout(function(){b.classList.add('fonts-loaded')},200);if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){clearTimeout(t);b.classList.add('fonts-loaded')})}else{b.classList.add('fonts-loaded')}}})();
+</script>
+
+<div class="container article-page pf-page pf-cubyn">
+
+  <nav class="lang-toggle">
+    <a href="/en/portfolio">← Portfolio</a>
+  </nav>
+
+  <article>
+    <header class="article-page-header">
+      <p class="pf-kicker pf-crumb"><a href="/en/portfolio">Portfolio</a> · Cubyn, September and October 2017</p>
+      <h1>At a logistics company, stating the minimum charge before confirmation, and spreading pickups out by saying why a slot is busy</h1>
+      <p class="article-page-subtitle">Two problems set by the CTO during a hiring process, five screens to answer them</p>
+      <p class="article-meta">September and October 2017 · hiring exercise for a senior product manager role · Sketch mockups</p>
+    </header>
+
+    <div class="article-body">
+
+      <p>Cubyn handles logistics for online merchants. To ship their orders, a merchant schedules a pickup: an address, a volume, a time slot, and a courier comes to collect the parcels. In September 2017 I applied for a senior product manager role. After a first call, the CTO gave me an exercise, which I summed up the next day:</p>
+
+      <ul class="cs-ask">
+        <li>warn when a minimum is charged in some areas;</li>
+        <li>spread orders better across the day.</li>
+      </ul>
+
+      <p>Rather than go back and forth over a weekend, I made assumptions about what I did not know, and said so when I presented the screens.</p>
+
+      <h2>The minimum charge, stated twice before confirmation</h2>
+
+      <p>In some areas a pickup costs at least €20, whatever the number of parcels. Found on the invoice, that minimum turns into a complaint. The form states it at two moments. As soon as the address is entered, a line warns that service fees at this address are €20 minimum. At confirmation, the calculation for this particular pickup appears, €4 of fees and so a €16 surcharge, with a box to tick to accept it. The merchant pays nothing they have not seen written down.</p>
+
+      <div class="cs-pair">
+        <figure class="pf-piece">
+          <img src="/img/portfolio/cubyn-surfacturation.jpg" alt="The “schedule a pickup of 4 parcels” form, in French: the address, then a box stating €20 minimum fees at this address, €4 of fees for this pickup, and a ticked box to accept a €16 service surcharge for this pickup, then the volume and the time slot" width="800" height="1385" loading="lazy">
+          <figcaption>At confirmation, the calculation for this pickup and the surcharge to accept.</figcaption>
+        </figure>
+        <figure class="pf-piece">
+          <img src="/img/portfolio/cubyn-creneau.jpg" alt="The same form with another slot chosen, in French: two slots are marked “busy slot”, and below the list a line in blue says the slot is already heavily booked and that scheduling the pickup at another time makes life easier for the couriers" width="800" height="1385" loading="lazy">
+          <figcaption>A busy slot stays open, with the reason to prefer another one.</figcaption>
+        </figure>
+      </div>
+
+      <h2>Busy slots, flagged rather than closed</h2>
+
+      <p>Pickups bunch up at the same hours. Closing a full slot would force the merchant to come back later, or give up. In the list, busy slots are marked as such, and whoever picks one reads why: the slot is already heavily booked, and scheduling the pickup at another time makes the couriers' work easier. The choice stays with the merchant.</p>
+
+      <figure class="pf-piece">
+        <img src="/img/portfolio/cubyn-prix.jpg" alt="A dropdown of pickup slots for Monday 2 October, in French: “12:00 - 14:00 - same-day shipping”, three slots with no note, then “16:00 - 18:00 - €10 surcharge”" width="1022" height="742" loading="lazy">
+        <figcaption>A variant using price, inside the slot list: a benefit for the midday slot, a surcharge for the end of the day.</figcaption>
+      </figure>
+
+      <h2>What came of it</h2>
+
+      <p>I presented these proposals to the CTO in early October 2017. I do not know what Cubyn did with them in its product. The names and addresses on the screens are made up.</p>
+
+    </div>
+  </article>
+
+    <nav class="pf-nav">
+      <a href="/en/portfolio/convey"><small>← Previous</small>Convey</a>
+      <a class="next" href="/en/portfolio"><small>All cases →</small>Portfolio</a>
+    </nav>
+
+  <footer id="contact" class="footer-contact contact">
+    <a href="https://cal.com/gildas/15min?overlayCalendar=true&amp;layout=column_view" target="_blank" rel="noopener" class="header-name"><span class="avatar-wrap"><img src="/img/gildas.jpg" alt="" class="avatar" width="14" height="14"></span> <div class="header-name-text"><h2>Gildas Frémont</h2><span class="footer-rdv no-print">Book a call</span></div></a>
+    <div class="footer-links">
+      <a href="/cv-gildas-fremont.pdf" target="_blank" rel="noopener" class="no-print footer-glow-rainbow">Download CV (pdf)</a>
+      <span class="footer-link-row" style="--glow:37,211,102">
+        <a href="https://wa.me/33660247171" target="_blank" rel="noopener" class="contact-tel">WhatsApp</a>
+        <button class="copy-btn" data-copy="tel" aria-label="Copy WhatsApp link"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><rect x="4" y="4" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.2"/><path d="M8 4V2.5A1.5 1.5 0 006.5 1h-4A1.5 1.5 0 001 2.5v4A1.5 1.5 0 002.5 8H4" stroke="currentColor" stroke-width="1.2"/></svg></button>
+      </span>
+      <span class="footer-link-row" style="--glow:10,102,194">
+        <a href="https://linkedin.com/in/gildasfremont" target="_blank" rel="noopener">LinkedIn</a>
+        <button class="copy-btn" data-copy="linkedin" aria-label="Copy LinkedIn link"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><rect x="4" y="4" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.2"/><path d="M8 4V2.5A1.5 1.5 0 006.5 1h-4A1.5 1.5 0 001 2.5v4A1.5 1.5 0 002.5 8H4" stroke="currentColor" stroke-width="1.2"/></svg></button>
+      </span>
+      <span class="footer-link-row" style="--glow:220,50,50">
+        <a href="#" data-u="gildas.fremont" data-d="gmail.com" class="contact-email">Email</a>
+        <button class="copy-btn" data-copy="email" aria-label="Copy email"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><rect x="4" y="4" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.2"/><path d="M8 4V2.5A1.5 1.5 0 006.5 1h-4A1.5 1.5 0 001 2.5v4A1.5 1.5 0 002.5 8H4" stroke="currentColor" stroke-width="1.2"/></svg></button>
+      </span>
+      <a href="https://x.com/legildas" target="_blank" rel="noopener" style="--glow:80,80,80">X</a>
+    </div>
+  </footer>
+
+</div>
+<script src="/script.js"></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
