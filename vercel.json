@@ -4,16 +4,6 @@
   "cleanUrls": true,
   "rewrites": [
     {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "poof.gildas.fyi"
-        }
-      ],
-      "destination": "/poof/index.html"
-    },
-    {
       "source": "/gmail-etats-binaires",
       "destination": "/articles/gmail-etats-binaires"
     },
