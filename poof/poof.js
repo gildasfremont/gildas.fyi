@@ -1,6 +1,6 @@
 // poof : la liste des plans et leur affichage, communs à /poof (les trois premiers) et /poof/videos (tous).
-// Chaque plan est une vidéo en trois vues (original, détouré, effacé), fabriquée depuis les résultats de
-// gildasfremont/effaceur (resultats/<plan>/avant_apres.mp4 et masques.mp4) : <id>_h.mp4 côte à côte,
+// Chaque plan est une vidéo en trois vues (original, détouré, effacé), fabriquée par poof/site.py du dépôt
+// gildasfremont/poof (seul chemin des vidéos du site, l'effacé reconstruit par camera_suivie) : <id>_h.mp4 côte à côte,
 // <id>_v.mp4 en colonne pour les téléphones, et leur première image (<id>_h.jpg, <id>_v.jpg) pour l'attente.
 const POOF_VIDEOS = "/poof/videos/";
 const POOF_PLANS = [
@@ -16,6 +16,8 @@ const POOF_PLANS = [
     pourquoi: "<b>On n'efface qu'une personne d'un groupe</b> : celle du fond, qui passe derrière les autres. Les autres restent." },
   { id: "ponton", pexels: 7624692,
     pourquoi: "<b>Caméra à l'épaule, derrière un groupe</b> : la personne la plus proche part, la rambarde du ponton revient derrière elle." },
+  { id: "plage", pexels: 7624717,
+    pourquoi: "<b>L'homme au chapeau rouge croise le groupe</b> sur la plage : il part, les autres restent, la mer et le sable repassent derrière lui." },
   { id: "route", pexels: 30694120,
     pourquoi: "<b>Le pilote adossé à sa voiture</b> : il part, la voiture reste entière pendant que le drone s'élève." },
   { id: "falaise", pexels: 3025626,
