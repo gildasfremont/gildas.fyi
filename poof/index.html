@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<!-- Copie de gildasfremont/effaceur, poof/index.html. Pourquoi : servie sur poof.gildas.fyi par ce site. Sens : descend (se change dans effaceur, puis se recopie ici). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>poof — effacer l'équipe de tournage d'un plan</title>
+<meta name="description" content="Un cadreur, un perchiste, un drone dans le champ : effaceur les retire du plan, sur la machine du monteur, et livre un calque à poser sur le rush.">
+<style>
+  :root {
+    --fond: #0d0d0f; --fond2: #16161a; --trait: #2a2a31; --texte: #ececf1; --doux: #9a9aa6;
+    --magenta: #ff28aa; --vert: #3ee08f;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--fond); color: var(--texte); }
+  body { margin: 0; font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif; }
+  a { color: inherit; }
+  .page { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  header.haut { display: flex; align-items: baseline; justify-content: space-between; padding: 28px 0 0; }
+  .logo { font-weight: 800; font-size: 22px; letter-spacing: -0.02em; }
+  .logo span { color: var(--magenta); }
+  .etat { font: 12px var(--mono); color: var(--doux); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  h1 { font-size: clamp(38px, 6.4vw, 76px); line-height: 1.02; letter-spacing: -0.035em; margin: 56px 0 18px; max-width: 14ch; }
+  h1 em { font-style: normal; color: var(--magenta); }
+  .chapeau { font-size: 20px; color: #c9c9d3; max-width: 60ch; margin: 0 0 40px; }
+
+  /* ---- le lecteur ---- */
+  .lecteur { background: var(--fond2); border: 1px solid var(--trait); border-radius: 14px; overflow: hidden; }
+  .ecran { position: relative; aspect-ratio: 16 / 9; background: #000; }
+  .ecran canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .ecran .badge { position: absolute; left: 14px; top: 12px; font: 600 12px var(--mono); letter-spacing: 0.06em; text-transform: uppercase;
+    background: rgba(0,0,0,.62); padding: 5px 9px; border-radius: 6px; pointer-events: none; }
+  .ecran .badge i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; vertical-align: 0; background: var(--doux); }
+  .ecran .badge.rec i { background: #ff3b30; }
+  .ecran .etiq4 { position: absolute; font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .06em; background: rgba(0,0,0,.62);
+    padding: 3px 7px; border-radius: 5px; pointer-events: none; display: none; }
+  .ecran.quatre .etiq4 { display: block; }
+  .ecran.quatre .badge { display: none; }
+  .ecran .poignee { position: absolute; top: 0; bottom: 0; width: 2px; background: #fff; display: none; cursor: ew-resize; touch-action: none; }
+  .ecran .poignee::after { content: "◂ ▸"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); white-space: nowrap;
+    background: #fff; color: #000; font: 700 12px var(--mono); padding: 6px 8px; border-radius: 20px; }
+  .ecran.glisser .poignee { display: block; }
+  .ecran.glisser { cursor: ew-resize; }
+  .chargement { position: absolute; inset: 0; display: grid; place-items: center; font: 13px var(--mono); color: var(--doux); }
+
+  .commandes { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 14px; border-top: 1px solid var(--trait); }
+  .modes { display: flex; flex-wrap: wrap; gap: 4px; background: #0b0b0d; border: 1px solid var(--trait); border-radius: 10px; padding: 4px; }
+  .modes button { appearance: none; border: 0; background: transparent; color: var(--doux); font: 600 14px inherit; font-family: inherit;
+    padding: 9px 14px; border-radius: 7px; cursor: pointer; display: flex; gap: 8px; align-items: center; }
+  .modes button:hover { color: var(--texte); }
+  .modes button[aria-pressed="true"] { background: #fff; color: #000; }
+  .modes kbd { font: 11px var(--mono); opacity: .55; }
+  .modes .pastille { width: 10px; height: 10px; border-radius: 3px; }
+  .lecture { display: flex; gap: 8px; align-items: center; }
+  .lecture button { appearance: none; border: 1px solid var(--trait); background: #0b0b0d; color: var(--texte); font: 600 14px inherit; font-family: inherit;
+    padding: 9px 14px; border-radius: 9px; cursor: pointer; }
+  .lecture button:hover { border-color: #555; }
+  .lecture .vitesse[aria-pressed="true"] { background: #fff; color: #000; }
+
+  .explication { padding: 0 14px 16px; color: var(--doux); font-size: 15px; min-height: 3.2em; }
+  .explication b { color: var(--texte); font-weight: 600; }
+
+  .plans { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; margin: 18px 0 0; }
+  .plans button { appearance: none; border: 1px solid var(--trait); background: var(--fond2); color: var(--texte); border-radius: 10px; padding: 0; overflow: hidden;
+    text-align: left; cursor: pointer; font-family: inherit; }
+  .plans button[aria-pressed="true"] { border-color: var(--magenta); box-shadow: 0 0 0 1px var(--magenta); }
+  .plans .vignette { aspect-ratio: 16/9; background-size: 200% 200%; background-position: 0 0; }
+  .plans button:hover .vignette, .plans button[aria-pressed="true"] .vignette { background-position: 0 100%; }
+  .plans .nom { padding: 8px 10px 10px; font-size: 13px; line-height: 1.35; }
+  .plans .nom small { display: block; color: var(--doux); font-size: 12px; }
+
+  /* ---- texte ---- */
+  section { padding: 88px 0 0; }
+  h2 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.1; letter-spacing: -0.025em; margin: 0 0 18px; max-width: 24ch; }
+  .sur { font: 12px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--magenta); margin: 0 0 12px; }
+  p.l { max-width: 64ch; color: #c9c9d3; }
+  .grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 28px; }
+  .carte { background: var(--fond2); border: 1px solid var(--trait); border-radius: 12px; padding: 20px; }
+  .carte h3 { margin: 0 0 8px; font-size: 18px; letter-spacing: -0.01em; }
+  .carte p { margin: 0; color: var(--doux); font-size: 15px; }
+  .carte .chiffre { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; margin: 2px 0 10px; }
+  .carte.nous { border-color: var(--magenta); }
+  .carte.nous .chiffre { color: var(--magenta); }
+  .note { font-size: 13px; color: var(--doux); margin-top: 14px; max-width: 80ch; }
+
+  ol.etapes { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; counter-reset: e; }
+  ol.etapes li { counter-increment: e; background: var(--fond2); border: 1px solid var(--trait); border-radius: 12px; padding: 20px; }
+  ol.etapes li::before { content: "0" counter(e); font: 700 13px var(--mono); color: var(--magenta); display: block; margin-bottom: 10px; }
+  ol.etapes h3 { margin: 0 0 6px; font-size: 18px; }
+  ol.etapes p { margin: 0; color: var(--doux); font-size: 15px; }
+
+  .liste { margin: 24px 0 0; padding: 0; list-style: none; max-width: 70ch; }
+  .liste li { padding: 12px 0; border-top: 1px solid var(--trait); color: #c9c9d3; }
+  .liste li b { color: var(--texte); }
+
+  footer { margin: 100px 0 0; padding: 28px 0 48px; border-top: 1px solid var(--trait); color: var(--doux); font-size: 13px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+
+  @media (max-width: 640px) {
+    .modes button { padding: 8px 10px; font-size: 13px; }
+    .modes kbd { display: none; }
+    h1 { margin-top: 36px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="haut">
+  <div class="logo">poof<span>.</span></div>
+  <div class="etat">effaceur · essai en cours</div>
+</header>
+
+<h1>Le cadreur était dans le champ. <em>Il n'y est plus.</em></h1>
+<p class="chapeau">Dans un jeu d'aventure ou une téléréalité, un cadreur, un perchiste, un drone ou un régisseur qui passe dans l'image casse l'illusion. effaceur les retire du plan, sur la machine du monteur, et livre un calque à poser sur le rush.</p>
+
+<div class="lecteur" id="lecteur">
+  <div class="ecran" id="ecran">
+    <canvas id="toile" width="960" height="540" aria-label="Vidéo du plan"></canvas>
+    <div class="chargement" id="chargement">chargement du plan…</div>
+    <div class="badge" id="badge"><i></i><span>Original</span></div>
+    <div class="etiq4" style="left:1.2%;top:2%">Original</div>
+    <div class="etiq4" style="left:51.2%;top:2%">Calque</div>
+    <div class="etiq4" style="left:1.2%;top:52%">Effacé</div>
+    <div class="etiq4" style="left:51.2%;top:52%">Calque seul</div>
+    <div class="poignee" id="poignee" role="slider" aria-label="Avant / après" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0"></div>
+  </div>
+  <div class="commandes">
+    <div class="modes" role="group" aria-label="Ce qu'on regarde">
+      <button data-mode="original" aria-pressed="true">Original <kbd>1</kbd></button>
+      <button data-mode="calque"><span class="pastille" style="background:var(--magenta)"></span>Calque <kbd>2</kbd></button>
+      <button data-mode="efface">Effacé <kbd>3</kbd></button>
+      <button data-mode="seul">Calque seul <kbd>4</kbd></button>
+      <button data-mode="glisser">Avant | après <kbd>5</kbd></button>
+      <button data-mode="quatre">Les quatre <kbd>6</kbd></button>
+    </div>
+    <div class="lecture">
+      <button id="pause" aria-label="Pause">❚❚</button>
+      <button class="vitesse" id="ralenti" aria-pressed="false" title="Ralenti">×0,25</button>
+    </div>
+  </div>
+  <p class="explication" id="explication"></p>
+</div>
+
+<div class="plans" id="plans" role="group" aria-label="Choisir un plan"></div>
+
+<section>
+  <p class="sur">L'immersion</p>
+  <h2>Le public doit croire que personne d'autre n'est là</h2>
+  <p class="l">Un jeu d'aventure vend des candidats seuls sur une île, une téléréalité vend une vie sans caméra. Or chaque scène a autour d'elle un cadreur à l'épaule, un perchiste, un drone et son pilote, un assistant, un régisseur. Tant qu'ils restent hors du cadre, tout va bien. Quand l'un d'eux y entre, le plan est perdu ou coûte cher à sauver.</p>
+  <div class="grille">
+    <div class="carte"><h3>Le cadreur dans le dos des candidats</h3><p>Deux caméras sur la même scène : chacune filme l'autre. Le plan large montre le cadreur du plan serré.</p></div>
+    <div class="carte"><h3>Le pilote du drone</h3><p>Le drone décolle ou passe au-dessus de l'équipe : son pilote, la télécommande à la main, est au milieu du plan d'ouverture.</p></div>
+    <div class="carte"><h3>La perche, l'équipe au bord</h3><p>Un perchiste, un assistant qui traverse, du matériel posé au sol : ce qui dit « on tourne » au lieu de « ils sont seuls ».</p></div>
+  </div>
+</section>
+
+<section>
+  <p class="sur">Le coût</p>
+  <h2>Aujourd'hui, un plan raté se retourne ou part chez un truquiste</h2>
+  <p class="l">Un moment de jeu ou de vie ne se rejoue pas comme une fiction : l'émotion d'une épreuve, une dispute, une victoire n'arrivent qu'une fois. Quand le plan est inutilisable, on le coupe, on le rejoue en le faisant passer pour vrai, ou on paie l'effacement image par image.</p>
+  <div class="grille">
+    <div class="carte">
+      <h3>Rejouer la scène</h3>
+      <div class="chiffre">une demi-journée</div>
+      <p>Candidats, équipe, lieu et lumière à réunir de nouveau, et une scène qui sonne moins vrai. Souvent impossible : l'épreuve est finie, la lumière est partie.</p>
+    </div>
+    <div class="carte">
+      <h3>Effacer à la main</h3>
+      <div class="chiffre">des jours par plan</div>
+      <p>Un truquiste détoure la personne image par image (25 à 50 par seconde) et repeint le décor derrière elle. Quelques secondes de plan qui bouge peuvent prendre plusieurs jours.</p>
+    </div>
+    <div class="carte nous">
+      <h3>effaceur</h3>
+      <div class="chiffre">des minutes</div>
+      <p>Le monteur dit qui retirer. Le calcul tourne seul : de 30 s à 30 min pour 4 s de plan selon le décor, mesurés sur les plans de cette page. Le monteur relit le résultat, il ne le fait pas.</p>
+    </div>
+  </div>
+  <p class="note">Ordres de grandeur, à confirmer avec une production : le coût d'une demi-journée de tournage et d'un jour de truquiste dépend de chaque émission. Les durées d'effaceur sont mesurées sur une machine de calcul (CPU) ; sur le Mac du monteur, elles sont en cours de mesure.</p>
+</section>
+
+<section>
+  <p class="sur">Comment ça marche</p>
+  <h2>Détourer, choisir, reconstituer, livrer un calque</h2>
+  <ol class="etapes">
+    <li><h3>Détourer chaque personne</h3><p>Chaque personne est découpée et suivie image par image, avec ce qu'elle tient (télécommande, sac) et son ombre au sol. C'est le <b>calque</b>, en magenta dans le lecteur.</p></li>
+    <li><h3>Dire qui part</h3><p>En mots : « l'équipe de tournage », « l'homme au chapeau rouge ». Les candidats restent à l'image ; seuls ceux qu'on désigne partent.</p></li>
+    <li><h3>Reconstituer le décor</h3><p>Ce qui était caché derrière la personne est pris dans les autres images du plan, quand la caméra l'a vu ; ce que personne n'a vu est peint d'après ce qui l'entoure.</p></li>
+    <li><h3>Livrer un calque</h3><p>Le résultat est un <b>calque seul</b>, transparent ailleurs, à poser sur le rush dans le logiciel de montage. Le rush ne change pas ; le calque se retire d'un clic.</p></li>
+  </ol>
+</section>
+
+<section>
+  <p class="sur">Les rushes</p>
+  <h2>Rien ne quitte la machine du monteur</h2>
+  <p class="l">Une téléréalité ou un jeu ne doit pas fuiter avant sa diffusion : qui gagne, qui part, ce qui s'est dit. effaceur tourne en local, sur le Mac du monteur, sans envoyer une image à un service en ligne. Même le choix de qui effacer, en mots, est fait par un modèle qui tourne sur la machine.</p>
+</section>
+
+<section>
+  <p class="sur">Où on en est</p>
+  <h2>Un essai qui avance chaque jour, avec ses limites visibles</h2>
+  <ul class="liste">
+    <li><b>Les plans de cette page sont libres de droits</b> (Pexels) : des plans de drone avec leur pilote, une équipe de tournage, des scènes façon jeu d'aventure. Pas encore de rushes de production.</li>
+    <li><b>Ce qui marche bien</b> : une personne seule ou un petit groupe sur un décor dégagé (sol, roche, sable, béton), filmé de loin ou en drone.</li>
+    <li><b>Ce qui reste dur</b> : une personne qu'on efface et qui touche une personne qu'on garde (elle paraît coupée), la foule, le premier plan proche qui défile vite. Ces cas se voient encore dans le calque seul.</li>
+    <li><b>Ce qui reste à mesurer</b> : le temps et la mémoire sur le Mac du monteur, jusqu'à la 4K.</li>
+  </ul>
+</section>
+
+<footer>
+  <span>poof · une démonstration d'effaceur, par Gildas Frémont</span>
+  <span>Vidéos : Pexels (licence libre, usage commercial compris)</span>
+</footer>
+
+</div>
+
+<script>
+// Chaque plan est une seule vidéo, mosaïque 2 × 2 (fabriquée par effaceur/poof/fabriquer.py) :
+// en haut à gauche l'original, en haut à droite le calque, en bas à gauche l'effacé, en bas à droite le calque seul.
+// Une seule vidéo pour les quatre vues : elles restent synchrones à l'image près.
+const VIDEOS = "/poof/videos/";  // copie de gildasfremont/effaceur, poof/index.html (descend : la source est là-bas)
+const PLANS = [
+  { id: "08_barrage_4s_1280", titre: "Barrage, le pilote", qui: "le pilote et son ombre ; le matériel reste", source: "drone, 4 s" },
+  { id: "04_heliport_4k_4s_1280", titre: "Héliport, le pilote", qui: "le pilote, sa télécommande et son ombre", source: "drone, 4 s" },
+  { id: "06_desert_crete_4s_natif", titre: "Crête du désert", qui: "trois personnes ; le sac posé reste", source: "drone qui décolle, 4 s" },
+  { id: "kl_plage_croisement_4s_1280", titre: "Plage, des gens se croisent", qui: "l'homme au chapeau rouge ; les autres restent", source: "à l'épaule, 4 s" },
+  { id: "k6_equipe_tournage_0s_natif", titre: "L'équipe de tournage", qui: "deux cadreurs et un photographe ; le pied et l'herbe trahissent encore leur place", source: "4K, 3 s" },
+];
+const MODES = {
+  original: { badge: "Original", rec: true, tuile: [0, 0], texte: "<b>Original.</b> Le plan tel qu'il a été tourné." },
+  calque:   { badge: "Calque", tuile: [1, 0], texte: "<b>Calque.</b> En magenta, ce que l'outil a détouré : les personnes à retirer, avec ce qu'elles tiennent et leur ombre. Les autres restent." },
+  efface:   { badge: "Effacé", rec: true, tuile: [0, 1], texte: "<b>Effacé.</b> Le plan livré : le calque posé sur le rush, le décor reconstitué là où elles étaient." },
+  seul:     { badge: "Calque seul", tuile: [1, 1], texte: "<b>Calque seul.</b> Ce qui est repeint, et rien d'autre (le damier est transparent) : c'est le fichier livré au monteur, à poser sur le rush. Le reste de l'image n'est pas touché." },
+  glisser:  { badge: "Avant | après", texte: "<b>Avant | après.</b> Faites glisser la barre : à gauche l'original, à droite l'effacé." },
+  quatre:   { badge: "", texte: "<b>Les quatre vues</b>, sur les mêmes images." },
+};
+
+const video = document.createElement("video");
+video.muted = true; video.loop = true; video.playsInline = true; video.preload = "auto"; video.crossOrigin = "anonymous";
+video.setAttribute("playsinline", "");
+const toile = document.getElementById("toile"), ctx = toile.getContext("2d");
+const ecran = document.getElementById("ecran"), poignee = document.getElementById("poignee");
+const badge = document.getElementById("badge"), explication = document.getElementById("explication");
+const chargement = document.getElementById("chargement");
+let mode = "original", plan = PLANS[0], coupe = 0.5, pret = false;
+
+function dessiner() {
+  if (!pret) return;
+  const W = video.videoWidth / 2, H = video.videoHeight / 2;
+  if (toile.width !== W) { toile.width = W; toile.height = H; }
+  if (mode === "quatre") {
+    ctx.drawImage(video, 0, 0, W * 2, H * 2, 0, 0, W, H);
+  } else if (mode === "glisser") {
+    const x = Math.round(W * coupe);
+    ctx.drawImage(video, 0, 0, x, H, 0, 0, x, H);                     // original
+    if (x < W) ctx.drawImage(video, x, H, W - x, H, x, 0, W - x, H);  // effacé
+  } else {
+    const [c, l] = MODES[mode].tuile;
+    ctx.drawImage(video, c * W, l * H, W, H, 0, 0, W, H);
+  }
+}
+function boucle() {
+  dessiner();
+  if ("requestVideoFrameCallback" in video) video.requestVideoFrameCallback(boucle);
+  else requestAnimationFrame(boucle);
+}
+
+function choisirMode(m) {
+  mode = m;
+  document.querySelectorAll(".modes button").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === m));
+  ecran.classList.toggle("quatre", m === "quatre");
+  ecran.classList.toggle("glisser", m === "glisser");
+  badge.classList.toggle("rec", !!MODES[m].rec);
+  badge.querySelector("span").textContent = MODES[m].badge;
+  explication.innerHTML = MODES[m].texte;
+  poignee.style.left = (coupe * 100) + "%";
+  dessiner();
+}
+function choisirPlan(p) {
+  plan = p; pret = false;
+  chargement.style.display = "grid";
+  document.querySelectorAll(".plans button").forEach(b => b.setAttribute("aria-pressed", b.dataset.id === p.id));
+  video.src = VIDEOS + p.id + ".mp4";
+  video.play().catch(() => {});
+}
+video.addEventListener("loadeddata", () => { pret = true; chargement.style.display = "none"; dessiner(); });
+video.addEventListener("seeked", dessiner);
+
+// la liste des plans
+const zone = document.getElementById("plans");
+for (const p of PLANS) {
+  const b = document.createElement("button");
+  b.dataset.id = p.id;
+  b.innerHTML = `<div class="vignette" style="background-image:url(${VIDEOS}${p.id}.jpg)"></div>
+    <div class="nom">${p.titre}<small>On retire ${p.qui} · ${p.source}</small></div>`;
+  b.addEventListener("click", () => choisirPlan(p));
+  zone.appendChild(b);
+}
+
+// les modes, au clic et au clavier (1 à 6)
+document.querySelectorAll(".modes button").forEach(b => b.addEventListener("click", () => choisirMode(b.dataset.mode)));
+const ordre = Object.keys(MODES);
+document.addEventListener("keydown", e => {
+  if (e.target.closest("input, textarea")) return;
+  const i = parseInt(e.key, 10);
+  if (i >= 1 && i <= ordre.length) choisirMode(ordre[i - 1]);
+  if (e.key === " " && e.target === document.body) { e.preventDefault(); basculer(); }
+  if (mode === "glisser" && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+    coupe = Math.min(1, Math.max(0, coupe + (e.key === "ArrowLeft" ? -0.05 : 0.05)));
+    poignee.style.left = (coupe * 100) + "%"; poignee.setAttribute("aria-valuenow", Math.round(coupe * 100)); dessiner();
+  }
+});
+
+// la barre avant | après
+function glisserA(e) {
+  const r = ecran.getBoundingClientRect();
+  coupe = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+  poignee.style.left = (coupe * 100) + "%"; poignee.setAttribute("aria-valuenow", Math.round(coupe * 100));
+  dessiner();
+}
+let tient = false;
+ecran.addEventListener("pointerdown", e => { if (mode !== "glisser") return; tient = true; ecran.setPointerCapture(e.pointerId); glisserA(e); });
+ecran.addEventListener("pointermove", e => { if (mode === "glisser" && (tient || e.pointerType === "mouse")) glisserA(e); });
+ecran.addEventListener("pointerup", () => { tient = false; });
+
+// lecture
+const pause = document.getElementById("pause"), ralenti = document.getElementById("ralenti");
+function basculer() {
+  if (video.paused) { video.play(); pause.textContent = "❚❚"; pause.setAttribute("aria-label", "Pause"); }
+  else { video.pause(); pause.textContent = "▶"; pause.setAttribute("aria-label", "Lecture"); }
+}
+pause.addEventListener("click", basculer);
+ralenti.addEventListener("click", () => {
+  const on = video.playbackRate === 1;
+  video.playbackRate = on ? 0.25 : 1;
+  ralenti.setAttribute("aria-pressed", on);
+});
+
+choisirMode("original");
+choisirPlan(PLANS[0]);
+boucle();
+</script>
+</body>
+</html>
