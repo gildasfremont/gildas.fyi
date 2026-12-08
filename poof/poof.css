@@ -19,6 +19,7 @@ a { color: inherit; }
 .tete { display: flex; align-items: baseline; justify-content: space-between; padding: 22px 0 0; }
 .logo { font-family: "Cal Sans UI", "Helvetica Neue", Arial, sans-serif; font-weight: 700; font-style: italic;
   font-size: 30px; letter-spacing: -0.03em; text-decoration: none; line-height: 1; }
+.marque { font-family: "Cal Sans UI", "Helvetica Neue", Arial, sans-serif; font-weight: 700; font-style: italic; letter-spacing: -0.03em; white-space: nowrap; }
 .tete nav a { color: var(--doux); font-size: 15px; text-decoration: none; }
 .tete nav a:hover { color: var(--texte); }
 
@@ -68,3 +69,6 @@ section p b { color: var(--texte); font-weight: 600; }
 
 footer { margin: 110px 0 0; padding: 24px 0 44px; border-top: 1px solid var(--trait); color: var(--doux); font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: space-between; }
 footer a { color: var(--texte); }
+footer { align-items: baseline; }
+.logo-pied { font-size: 20px; margin-right: 4px; }
+.local h2 { color: var(--accent); }
