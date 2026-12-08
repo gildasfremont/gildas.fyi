@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>poof — effacer l'équipe de tournage d'un plan</title>
-<meta name="claude:search" content="Une démonstration de l'outil effaceur pour la télévision : une vidéo sombre en quatre vues : le plan original, son calque en rose, le plan effacé et le calque seul sur damier. Cinq plans de drone, puis le coût d'un plan raté et le fonctionnement de l'outil.">
+<meta name="claude:search" content="Une démonstration de l'outil effaceur pour la télévision : une vidéo sombre en quatre vues : le plan original, son calque en rose, le plan effacé et le calque seul sur damier. Quatre plans de drone, puis le coût d'un plan raté et le fonctionnement de l'outil.">
 <meta name="description" content="Un cadreur, un perchiste, un drone dans le champ : effaceur les retire du plan, sur la machine du monteur, et livre un calque à poser sur le rush.">
 <style>
   :root {
@@ -92,7 +92,7 @@
   <table>
     <tr><th>Rejouer la scène</th><td class="duree">une demi-journée</td><td>Candidats, équipe, lieu et lumière à réunir de nouveau, pour une scène qui sonne moins vrai. Souvent impossible : l'épreuve est finie, la lumière est partie.</td></tr>
     <tr><th>Effacer à la main</th><td class="duree">des jours par plan</td><td>Un truquiste détoure la personne image par image (25 à 50 par seconde) et repeint le décor derrière elle.</td></tr>
-    <tr><th>effaceur</th><td class="duree">quelques minutes</td><td>Le monteur dit qui retirer, le calcul tourne seul : de 16 s à 3 min 15 pour les plans de 4 s de cette page. Le monteur relit le résultat, il ne le fait pas.</td></tr>
+    <tr><th>effaceur</th><td class="duree">quelques minutes</td><td>Le monteur dit qui retirer, le calcul tourne seul : de 16 s à 1 min 50 pour les plans de 4 s de cette page. Le monteur relit le résultat, il ne le fait pas.</td></tr>
   </table>
   <p class="note">Ordres de grandeur, à confirmer avec une production : une demi-journée de tournage et un jour de truquiste coûtent différemment d'une émission à l'autre. Les durées d'effaceur sont mesurées sur une machine de calcul ; sur le Mac du monteur, elles sont en cours de mesure.</p>
 </section>
@@ -137,7 +137,6 @@
 // l'original, en haut à droite le calque, en bas à gauche l'effacé, en bas à droite le calque seul.
 const VIDEOS = "/poof/videos/";  // copie de gildasfremont/effaceur, poof/index.html (descend : la source est là-bas)
 const PLANS = [
-  { id: "08_barrage_4s_1280", titre: "Barrage", qui: "le pilote et son ombre ; son matériel reste" },
   { id: "04_heliport_4k_4s_1280", titre: "Héliport", qui: "le pilote, sa télécommande et son ombre" },
   { id: "01_pre_lac_drone_tourne_2s_1280", titre: "Pré", qui: "le pilote, seul au milieu" },
   { id: "02_pre_drone_monte_4s_1280", titre: "Pré, vu d'en haut", qui: "le pilote et son ombre" },
