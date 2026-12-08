@@ -72,3 +72,19 @@ footer a { color: var(--texte); }
 footer { align-items: baseline; }
 .logo-pied { font-size: 20px; margin-right: 4px; }
 .local h2 { color: var(--accent); }
+
+/* Compatibilités : une carte par machine, le temps pour une minute de vidéo. */
+.machines { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--trait); border: 1px solid var(--trait); border-radius: 10px; overflow: hidden; margin: 24px 0 18px; padding: 0; list-style: none; }
+.machines li { background: var(--surface); padding: 18px 18px 16px; }
+.machines svg { width: 100%; max-width: 120px; height: auto; display: block; margin: 0 0 8px; fill: none; stroke: var(--doux); stroke-width: 2; stroke-linejoin: round; }
+.machines svg .ecran { stroke: var(--trait); }
+.machines .nom { color: var(--texte); font-weight: 600; margin: 0; }
+.machines .puce { font-size: 14px; margin: 0 0 12px; }
+.machines dl { margin: 0; display: grid; gap: 4px; }
+.machines dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.machines dt { font-size: 13px; color: var(--doux); }
+.machines dd { margin: 0; font-size: 20px; letter-spacing: -0.01em; }
+.machines .poof { background: #2d1f29; }
+.machines .poof dd { color: var(--accent); }
+@media (max-width: 960px) { .machines { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 560px) { .machines { grid-template-columns: 1fr 1fr; } .machines li:last-child { grid-column: span 2; } }
