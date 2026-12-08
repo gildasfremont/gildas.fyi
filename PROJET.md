@@ -4,6 +4,10 @@ Palier : P1 (site personnel ; monter quand plusieurs sessions y travailleront en
 
 Ce qui demande le Mac : rien d'autre que regarder les pages ; les PDF (Puppeteer) et le texte se font dans le cloud.
 
+## Livrer
+
+Une session fusionne elle-même ses PR sur `main`, au fur et à mesure, sans demander (Gildas, 2026-12-08 : « pour ce site tu peux fusionner au fur et à mesure »). Elle ne demande que ce qui change ce que montre le site ou sa forme : une nouvelle page, une nouvelle adresse, une page retirée ou déplacée. La question porte sur ce qui apparaît sur le site, jamais sur git (branche, PR, fusion), qui reste invisible pour lui (« pas des considérations de git »).
+
 ## Structure
 
 - `index.html` — version française
