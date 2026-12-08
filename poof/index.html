@@ -1,127 +1,69 @@
 <!DOCTYPE html>
 <html lang="fr">
-<!-- Copie de gildasfremont/effaceur, poof/index.html. Pourquoi : servie sur poof.gildas.fyi par ce site. Sens : descend (se change dans effaceur, puis se recopie ici). -->
+<!-- La page de poof, servie sur poof.gildas.fyi (middleware.js) et gildas.fyi/poof. Elle vivait en copie de gildasfremont/effaceur (poof/index.html) ; cette source n'existe plus dans effaceur, la page vit donc ici (sens : aucun). Les vidéos sont fabriquées depuis les résultats d'effaceur (voir poof.js). -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>poof — tourner en conditions réelles, sans l'équipe à l'image</title>
-<meta name="claude:search" content="Une démonstration de l'outil effaceur pour la télévision : une vidéo en quatre vues (original, détouré, effacé, calque livré) sur quatre plans de drone, et le temps gagné sur un plan raté.">
-<meta name="description" content="Cadreur, perchiste, pilote de drone : retirés du plan.">
-<style>
-  :root {
-    color-scheme: dark;
-    --fond: #1d1e22; --surface: #26272c; --trait: #34353b; --texte: #e9e9ec; --doux: #a5a6ad;
-    --calque: #ff28aa; --ecran: #141518;
-  }
-  :root[data-theme=light] {
-    color-scheme: light;
-    --fond: #f4f4f2; --surface: #ffffff; --trait: #dcdcd8; --texte: #1d1e22; --doux: #5d5e64; --ecran: #1d1e22;
-  }
-  * { box-sizing: border-box; min-width: 0; }
-  html { background: var(--fond); color: var(--texte); }
-  body { margin: 0; font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; overflow-x: clip; }
-  a { color: inherit; }
-  .page { max-width: 1080px; margin: 0 auto; padding: 0 max(4vw, 16px); }
-
-  h1 { font-size: clamp(34px, 5vw, 52px); line-height: 1.08; letter-spacing: -0.02em; margin: 56px 0 16px; max-width: 20ch; text-wrap: balance; }
-  .chapeau { font-size: 19px; color: var(--doux); max-width: 62ch; margin: 0 0 36px; }
-
-  .ecran { position: relative; aspect-ratio: 16 / 9; background: var(--ecran); border-radius: 8px; overflow: hidden; }
-  .ecran video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-  .ecran .etiq { position: absolute; font-size: 13px; color: #fff; background: rgba(20,21,24,.7); padding: 2px 8px; border-radius: 4px; pointer-events: none; }
-  .plans button:focus-visible { outline: 2px solid var(--calque); outline-offset: 2px; }
-
-  .plans { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(170px, 100%), 1fr)); gap: 12px; margin: 20px 0 0; }
-  .plans button { appearance: none; border: 0; background: none; color: var(--texte); padding: 0; text-align: left; cursor: pointer; font-family: inherit; }
-  .plans .vignette { aspect-ratio: 16/9; border-radius: 6px; background-size: 200% 200%; background-position: 0 0; outline: 2px solid transparent; outline-offset: 2px; }
-  .plans button[aria-pressed="true"] .vignette { outline-color: var(--texte); background-position: 0 100%; }
-  .plans .nom { padding: 8px 2px 0; font-size: 15px; line-height: 1.35; }
-  .plans .nom small { display: block; color: var(--doux); font-size: 13px; }
-
-  section { padding: 64px 0 0; max-width: 40ch; }
-  h2 { font-size: clamp(24px, 3vw, 32px); line-height: 1.15; letter-spacing: -0.015em; margin: 0 0 14px; text-wrap: balance; }
-  h3 { font-size: 17px; margin: 22px 0 4px; }
-  section p { color: var(--doux); margin: 0 0 12px; }
-  section p b, section li b { color: var(--texte); font-weight: 600; }
-  table { border-collapse: collapse; width: 100%; margin: 18px 0 10px; font-size: 16px; }
-  th, td { text-align: left; padding: 12px 12px 12px 0; border-bottom: 1px solid var(--trait); vertical-align: top; }
-  th { font-weight: 600; white-space: nowrap; }
-  td { color: var(--doux); }
-  td.duree { color: var(--texte); white-space: nowrap; }
-  .note { font-size: 14px; }
-  ol, ul { padding-left: 1.2em; margin: 14px 0 0; color: var(--doux); }
-  li { margin: 0 0 10px; }
-
-  footer { margin: 90px 0 0; padding: 24px 0 44px; border-top: 1px solid var(--trait); color: var(--doux); font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: space-between; }
-
-  @media (max-width: 600px) {
-    h1 { margin-top: 32px; }
-    th, td { display: block; padding: 4px 0; border: 0; }
-    tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--trait); }
-  }
-</style>
+<title>poof! — supprimer la technique pour que le spectateur reste dedans</title>
+<meta name="description" content="Cadreur, perchiste, pilote de drone : poof les retire du plan, sur la machine du monteur, et livre un calque à poser sur le rush.">
+<link rel="preload" as="image" href="/poof/videos/foret-proche_h.jpg">
+<link rel="stylesheet" href="/poof/poof.css">
 </head>
 <body>
 <div class="page">
 
-<h1>Tourner en conditions réelles, sans l'équipe à l'image</h1>
-<p class="chapeau">Cadreur, perchiste, pilote de drone : retirés du plan.</p>
+<header class="tete">
+  <a class="logo" href="/poof">poof!</a>
+  <nav><a href="/poof/videos">Toutes les vidéos</a></nav>
+</header>
 
-<div class="ecran">
-  <video id="video" autoplay muted loop playsinline preload="auto" aria-label="Le plan en quatre vues"></video>
-  <div class="etiq" style="left:1%;top:2%">Original</div>
-  <div class="etiq" style="left:51%;top:2%">Détouré</div>
-  <div class="etiq" style="left:1%;top:52%">Effacé</div>
-  <div class="etiq" style="left:51%;top:52%">Calque livré</div>
-</div>
+<h1>Supprimer la technique pour que le spectateur reste dedans</h1>
 
-<div class="plans" id="plans" role="group" aria-label="Choisir un plan"></div>
+<div id="plans"></div>
+<a class="encore" href="/poof/videos">Voir les 11 plans →</a>
 
 <section>
-  <h2>Un plan raté</h2>
-  <table>
-    <tr><th>Rejouer la scène</th><td class="duree">une demi-journée</td></tr>
-    <tr><th>Effacer à la main</th><td class="duree">des jours</td></tr>
-    <tr><th>effaceur</th><td class="duree">quelques minutes</td></tr>
-  </table>
-  <p>Tout tourne sur la machine du monteur : aucune image ne sort.</p>
+  <h2>poof livre un calque, le rush reste intact</h2>
+  <p>Le calque est une vidéo ProRes 4444 avec transparence, de la durée du plan : il ne contient que ce qui remplace l'équipe. On le pose sur la piste au-dessus du rush, au même point d'entrée.</p>
+  <div class="duo">
+    <video src="/poof/videos/calque.mp4" poster="/poof/videos/calque.jpg" autoplay muted loop playsinline preload="metadata" aria-label="L'original et le calque livré, côte à côte"></video>
+    <span class="etiq d1">Original</span><span class="etiq d2">Calque livré</span>
+  </div>
+  <p>Le monteur garde la main : il coupe le calque là où il n'en veut pas, le retouche ou le retire. Il s'ouvre dans les logiciels de montage et d'étalonnage :</p>
+  <ul class="outils">
+    <li>Premiere Pro</li><li>DaVinci Resolve</li><li>Final Cut Pro</li><li>Avid Media Composer</li><li>After Effects</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Un plan raté se rattrape en quelques minutes, au lieu de jours</h2>
+  <p>L'équipe passe dans le champ, le pilote de drone n'a pas eu le temps de se cacher : le plan est perdu, ou il faut payer pour le sauver.</p>
+  <div class="roi">
+    <div>
+      <p class="quoi">Rejouer la scène</p>
+      <p class="combien">une demi-journée</p>
+      <p class="detail">Toute l'équipe sur place, quand la scène se rejoue. Le réel, lui, ne se rejoue pas : une épreuve, une réaction, une lumière sont perdues.</p>
+    </div>
+    <div>
+      <p class="quoi">Nettoyer à la main</p>
+      <p class="combien">1 à 3 jours</p>
+      <p class="detail">Un graphiste détoure et repeint image par image : 300 à 3 000 $ le plan.</p>
+    </div>
+    <div class="poof">
+      <p class="quoi">poof</p>
+      <p class="combien">quelques minutes</p>
+      <p class="detail">Sur la machine du monteur, pendant qu'il continue son montage. Aucune image ne sort.</p>
+    </div>
+  </div>
 </section>
 
 <footer>
-  <span>poof, une démonstration d'effaceur, par Gildas Frémont</span>
-  <span>Vidéos : Pexels</span>
+  <span>poof! par <a href="https://gildas.fyi">Gildas Frémont</a></span>
+  <span>Vidéos : <a href="https://www.pexels.com">Pexels</a></span>
 </footer>
 
 </div>
-
-<script>
-{
-// Chaque plan est une vidéo en mosaïque 2 × 2 (fabriquée par effaceur/poof/fabriquer.py) : en haut à gauche
-// l'original, en haut à droite le calque, en bas à gauche l'effacé, en bas à droite le calque seul.
-const VIDEOS = "/poof/videos/";  // dossier des vidéos ; sur gildas.fyi : "/poof/videos/"
-const PLANS = [
-  { id: "04_heliport_4k_4s_1280", titre: "Héliport", qui: "le pilote et son ombre" },
-  { id: "01_pre_lac_drone_tourne_2s_1280", titre: "Pré", qui: "le pilote" },
-  { id: "02_pre_drone_monte_4s_1280", titre: "Pré, vu d'en haut", qui: "le pilote et son ombre" },
-  { id: "05_desert_falaise_8s_1280", titre: "Falaise du désert", qui: "deux personnes" },
-];
-const video = document.getElementById("video");
-const zone = document.getElementById("plans");
-function choisir(p) {
-  for (const b of zone.children) b.setAttribute("aria-pressed", b.dataset.id === p.id);
-  video.poster = VIDEOS + p.id + ".jpg";
-  video.src = VIDEOS + p.id + ".mp4";
-  video.play().catch(() => {});
-}
-for (const p of PLANS) {
-  const b = document.createElement("button");
-  b.dataset.id = p.id;
-  b.innerHTML = `<div class="vignette" style="background-image:url(${VIDEOS}${p.id}.jpg)"></div><div class="nom">${p.titre}<small>${p.qui}</small></div>`;
-  b.addEventListener("click", () => choisir(p));
-  zone.appendChild(b);
-}
-choisir(PLANS[0]);
-}
-</script>
+<script src="/poof/poof.js"></script>
+<script>poofPlans(document.getElementById("plans"), { combien: 3, lien: "/poof/videos" });</script>
 </body>
 </html>
