@@ -5,8 +5,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>poof — tourner en conditions réelles, sans l'équipe à l'image</title>
-<meta name="claude:search" content="Une démonstration de l'outil effaceur pour la télévision : une vidéo sombre en quatre vues : le plan original, son calque en rose, le plan effacé et le calque seul sur damier. Quatre plans de drone, puis le coût d'un plan raté et le fonctionnement de l'outil.">
-<meta name="description" content="Un cadreur, un perchiste, un drone dans le champ : effaceur les retire du plan, sur la machine du monteur, et livre un calque à poser sur le rush.">
+<meta name="claude:search" content="Une démonstration de l'outil effaceur pour la télévision : une vidéo en quatre vues (original, détouré, effacé, calque livré) sur quatre plans de drone, et le temps gagné sur un plan raté.">
+<meta name="description" content="Cadreur, perchiste, pilote de drone : retirés du plan.">
 <style>
   :root {
     color-scheme: dark;
@@ -29,8 +29,6 @@
   .ecran { position: relative; aspect-ratio: 16 / 9; background: var(--ecran); border-radius: 8px; overflow: hidden; }
   .ecran video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   .ecran .etiq { position: absolute; font-size: 13px; color: #fff; background: rgba(20,21,24,.7); padding: 2px 8px; border-radius: 4px; pointer-events: none; }
-  .legende { color: var(--doux); font-size: 15px; margin: 12px 0 0; max-width: 72ch; }
-  .legende b { color: var(--texte); font-weight: 600; }
   .plans button:focus-visible { outline: 2px solid var(--calque); outline-offset: 2px; }
 
   .plans { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(170px, 100%), 1fr)); gap: 12px; margin: 20px 0 0; }
@@ -40,7 +38,7 @@
   .plans .nom { padding: 8px 2px 0; font-size: 15px; line-height: 1.35; }
   .plans .nom small { display: block; color: var(--doux); font-size: 13px; }
 
-  section { padding: 80px 0 0; max-width: 70ch; }
+  section { padding: 64px 0 0; max-width: 40ch; }
   h2 { font-size: clamp(24px, 3vw, 32px); line-height: 1.15; letter-spacing: -0.015em; margin: 0 0 14px; text-wrap: balance; }
   h3 { font-size: 17px; margin: 22px 0 4px; }
   section p { color: var(--doux); margin: 0 0 12px; }
@@ -67,66 +65,31 @@
 <div class="page">
 
 <h1>Tourner en conditions réelles, sans l'équipe à l'image</h1>
-<p class="chapeau">Dans un jeu d'aventure ou une téléréalité, un cadreur, un perchiste, un drone ou un régisseur qui passe dans l'image casse l'illusion. effaceur les retire du plan, sur la machine du monteur, et livre un calque à poser sur le rush.</p>
+<p class="chapeau">Cadreur, perchiste, pilote de drone : retirés du plan.</p>
 
 <div class="ecran">
   <video id="video" autoplay muted loop playsinline preload="auto" aria-label="Le plan en quatre vues"></video>
   <div class="etiq" style="left:1%;top:2%">Original</div>
-  <div class="etiq" style="left:51%;top:2%">Calque</div>
+  <div class="etiq" style="left:51%;top:2%">Détouré</div>
   <div class="etiq" style="left:1%;top:52%">Effacé</div>
-  <div class="etiq" style="left:51%;top:52%">Calque seul</div>
+  <div class="etiq" style="left:51%;top:52%">Calque livré</div>
 </div>
-<p class="legende"><b>Original</b> : le plan tel qu'il a été tourné. <b>Calque</b> : en rose, ce que l'outil a détouré, les personnes à retirer avec ce qu'elles tiennent et leur ombre. <b>Effacé</b> : le plan livré. <b>Calque seul</b> : ce qui est repeint, et rien d'autre (le damier est transparent) ; c'est le fichier livré au monteur, à poser sur le rush.</p>
 
 <div class="plans" id="plans" role="group" aria-label="Choisir un plan"></div>
 
 <section>
-  <h2>Le public doit croire que personne d'autre n'est là</h2>
-  <p>Un jeu d'aventure vend des candidats seuls sur une île, une téléréalité vend une vie sans caméra. Autour de chaque scène, pourtant, il y a un cadreur à l'épaule, un perchiste, un drone et son pilote, un assistant, un régisseur. Tant qu'ils restent hors du cadre, tout va bien. Quand l'un d'eux y entre, le plan est perdu ou coûte cher à sauver.</p>
-  <p>Les cas les plus courants : deux caméras sur la même scène, et le plan large montre le cadreur du plan serré ; le drone d'ouverture qui décolle au-dessus de son pilote ; un perchiste, un assistant qui traverse, du matériel posé au sol.</p>
-</section>
-
-<section>
-  <h2>Aujourd'hui, un plan raté se rejoue ou part chez un truquiste</h2>
-  <p>Un moment de jeu ou de vie ne se rejoue pas comme une fiction : l'émotion d'une épreuve, une dispute, une victoire n'arrivent qu'une fois. Quand le plan est inutilisable, on le coupe, on le rejoue en le faisant passer pour vrai, ou on paie l'effacement image par image.</p>
+  <h2>Un plan raté</h2>
   <table>
-    <tr><th>Rejouer la scène</th><td class="duree">une demi-journée</td><td>Candidats, équipe, lieu et lumière à réunir de nouveau, pour une scène qui sonne moins vrai. Souvent impossible : l'épreuve est finie, la lumière est partie.</td></tr>
-    <tr><th>Effacer à la main</th><td class="duree">des jours par plan</td><td>Un truquiste détoure la personne image par image (25 à 50 par seconde) et repeint le décor derrière elle.</td></tr>
-    <tr><th>effaceur</th><td class="duree">quelques minutes</td><td>Le monteur dit qui retirer, le calcul tourne seul : de 16 s à 1 min 50 pour les plans de 4 s de cette page. Le monteur relit le résultat, il ne le fait pas.</td></tr>
+    <tr><th>Rejouer la scène</th><td class="duree">une demi-journée</td></tr>
+    <tr><th>Effacer à la main</th><td class="duree">des jours</td></tr>
+    <tr><th>effaceur</th><td class="duree">quelques minutes</td></tr>
   </table>
-  <p class="note">Ordres de grandeur, à confirmer avec une production : une demi-journée de tournage et un jour de truquiste coûtent différemment d'une émission à l'autre. Les durées d'effaceur sont mesurées sur une machine de calcul ; sur le Mac du monteur, elles sont en cours de mesure.</p>
-</section>
-
-<section>
-  <h2>Détourer, choisir, reconstituer, livrer un calque</h2>
-  <h3>Détourer chaque personne</h3>
-  <p>Chaque personne est découpée et suivie image par image, avec ce qu'elle tient (une télécommande, un sac) et son ombre au sol. C'est le <b>calque</b>, en rose dans le lecteur.</p>
-  <h3>Dire qui part</h3>
-  <p>En mots : « l'équipe de tournage », « le pilote du drone ». Les candidats restent à l'image ; seuls ceux qu'on désigne partent.</p>
-  <h3>Reconstituer le décor</h3>
-  <p>Ce qui était caché derrière la personne est pris dans les autres images du plan, quand la caméra l'a vu ; ce que personne n'a vu est peint d'après ce qui l'entoure.</p>
-  <h3>Livrer un calque</h3>
-  <p>Le résultat est un <b>calque seul</b>, transparent ailleurs, à poser sur le rush dans le logiciel de montage. Le rush ne change pas, et le calque se retire d'un clic.</p>
-</section>
-
-<section>
-  <h2>Rien ne quitte la machine du monteur</h2>
-  <p>Une téléréalité ou un jeu ne doit pas fuiter avant sa diffusion : qui gagne, qui part, ce qui s'est dit. effaceur tourne sur le Mac du monteur, sans envoyer une image à un service en ligne. Même le choix de qui effacer, dit en mots, est fait par un modèle qui tourne sur la machine.</p>
-</section>
-
-<section>
-  <h2>Un essai, qui marche déjà sur les décors dégagés</h2>
-  <ul>
-    <li><b>Les plans de cette page</b> sont des plans de drone libres de droits (Pexels), avec leur pilote. Pas encore de rushes de production.</li>
-    <li><b>Ce qui marche</b> : une personne seule ou un petit groupe sur un décor dégagé (herbe, roche, béton), filmé de loin ou en drone.</li>
-    <li><b>Ce qui reste dur</b> : une personne qu'on efface et qui touche une personne qu'on garde, la foule, un premier plan proche, la forêt. Ces plans laissent encore des traces floues : ils ne sont pas sur cette page.</li>
-    <li><b>Ce qui reste à mesurer</b> : le temps et la mémoire sur le Mac du monteur, jusqu'à la 4K.</li>
-  </ul>
+  <p>Tout tourne sur la machine du monteur : aucune image ne sort.</p>
 </section>
 
 <footer>
   <span>poof, une démonstration d'effaceur, par Gildas Frémont</span>
-  <span>Vidéos : Pexels (licence libre, usage commercial compris)</span>
+  <span>Vidéos : Pexels</span>
 </footer>
 
 </div>
@@ -135,12 +98,12 @@
 {
 // Chaque plan est une vidéo en mosaïque 2 × 2 (fabriquée par effaceur/poof/fabriquer.py) : en haut à gauche
 // l'original, en haut à droite le calque, en bas à gauche l'effacé, en bas à droite le calque seul.
-const VIDEOS = "/poof/videos/";  // copie de gildasfremont/effaceur, poof/index.html (descend : la source est là-bas)
+const VIDEOS = "/poof/videos/";  // dossier des vidéos ; sur gildas.fyi : "/poof/videos/"
 const PLANS = [
-  { id: "04_heliport_4k_4s_1280", titre: "Héliport", qui: "le pilote, sa télécommande et son ombre" },
-  { id: "01_pre_lac_drone_tourne_2s_1280", titre: "Pré", qui: "le pilote, seul au milieu" },
+  { id: "04_heliport_4k_4s_1280", titre: "Héliport", qui: "le pilote et son ombre" },
+  { id: "01_pre_lac_drone_tourne_2s_1280", titre: "Pré", qui: "le pilote" },
   { id: "02_pre_drone_monte_4s_1280", titre: "Pré, vu d'en haut", qui: "le pilote et son ombre" },
-  { id: "05_desert_falaise_8s_1280", titre: "Falaise du désert", qui: "les deux personnes sur la crête ; leur sac reste" },
+  { id: "05_desert_falaise_8s_1280", titre: "Falaise du désert", qui: "deux personnes" },
 ];
 const video = document.getElementById("video");
 const zone = document.getElementById("plans");
