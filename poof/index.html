@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>poof — effacer l'équipe de tournage d'un plan</title>
-<meta name="claude:search" content="Une démonstration de l'outil effaceur pour la télévision : un lecteur vidéo sombre où l'on passe d'un plan original à son calque en magenta, au plan effacé et au calque seul sur damier, avec une barre avant-après. Cinq plans de drone, puis le coût d'un plan raté et le fonctionnement de l'outil.">
+<meta name="claude:search" content="Une démonstration de l'outil effaceur pour la télévision : une vidéo sombre en quatre vues : le plan original, son calque en rose, le plan effacé et le calque seul sur damier. Cinq plans de drone, puis le coût d'un plan raté et le fonctionnement de l'outil.">
 <meta name="description" content="Un cadreur, un perchiste, un drone dans le champ : effaceur les retire du plan, sur la machine du monteur, et livre un calque à poser sur le rush.">
 <style>
   :root {
@@ -27,23 +27,11 @@
   .chapeau { font-size: 19px; color: var(--doux); max-width: 62ch; margin: 0 0 36px; }
 
   .ecran { position: relative; aspect-ratio: 16 / 9; background: var(--ecran); border-radius: 8px; overflow: hidden; }
-  .ecran canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-  .ecran .etiq4 { position: absolute; font-size: 13px; color: #fff; background: rgba(20,21,24,.7); padding: 2px 8px; border-radius: 4px; pointer-events: none; display: none; }
-  .ecran.quatre .etiq4 { display: block; }
-  .ecran .poignee { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #fff; display: none; touch-action: none; }
-  .ecran.glisser .poignee { display: block; }
-  .ecran.glisser { cursor: ew-resize; }
-  .chargement { position: absolute; inset: 0; display: grid; place-items: center; font-size: 14px; color: #a5a6ad; }
-
-  .commandes { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; margin: 14px 0 0; }
-  .modes, .lecture { display: flex; flex-wrap: wrap; gap: 6px; }
-  .commandes button { appearance: none; border: 1px solid var(--trait); background: var(--surface); color: var(--texte); font: 15px/1 inherit; font-family: inherit;
-    min-height: 40px; padding: 0 14px; border-radius: 6px; cursor: pointer; }
-  .commandes button:hover { border-color: var(--doux); }
-  .commandes button[aria-pressed="true"] { background: var(--texte); color: var(--fond); border-color: var(--texte); }
-  .commandes button:focus-visible, .plans button:focus-visible { outline: 2px solid var(--calque); outline-offset: 2px; }
-  .explication { color: var(--doux); font-size: 15px; min-height: 3.2em; margin: 12px 0 0; max-width: 72ch; }
-  .explication b { color: var(--texte); font-weight: 600; }
+  .ecran video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .ecran .etiq { position: absolute; font-size: 13px; color: #fff; background: rgba(20,21,24,.7); padding: 2px 8px; border-radius: 4px; pointer-events: none; }
+  .legende { color: var(--doux); font-size: 15px; margin: 12px 0 0; max-width: 72ch; }
+  .legende b { color: var(--texte); font-weight: 600; }
+  .plans button:focus-visible { outline: 2px solid var(--calque); outline-offset: 2px; }
 
   .plans { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(170px, 100%), 1fr)); gap: 12px; margin: 20px 0 0; }
   .plans button { appearance: none; border: 0; background: none; color: var(--texte); padding: 0; text-align: left; cursor: pointer; font-family: inherit; }
@@ -70,7 +58,6 @@
 
   @media (max-width: 600px) {
     h1 { margin-top: 32px; }
-    .commandes button { padding: 0 11px; font-size: 14px; }
     th, td { display: block; padding: 4px 0; border: 0; }
     tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--trait); }
   }
@@ -82,30 +69,14 @@
 <h1>Un cadreur dans le champ, et le plan est perdu. Sauf s'il disparaît.</h1>
 <p class="chapeau">Dans un jeu d'aventure ou une téléréalité, un cadreur, un perchiste, un drone ou un régisseur qui passe dans l'image casse l'illusion. effaceur les retire du plan, sur la machine du monteur, et livre un calque à poser sur le rush.</p>
 
-<div class="ecran" id="ecran">
-  <canvas id="toile" width="960" height="540" aria-label="Vidéo du plan"></canvas>
-  <div class="chargement" id="chargement">Chargement du plan…</div>
-  <div class="etiq4" style="left:1%;top:2%">Original</div>
-  <div class="etiq4" style="left:51%;top:2%">Calque</div>
-  <div class="etiq4" style="left:1%;top:52%">Effacé</div>
-  <div class="etiq4" style="left:51%;top:52%">Calque seul</div>
-  <div class="poignee" id="poignee" role="slider" aria-label="Avant / après" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0"></div>
+<div class="ecran">
+  <video id="video" autoplay muted loop playsinline preload="auto" aria-label="Le plan en quatre vues"></video>
+  <div class="etiq" style="left:1%;top:2%">Original</div>
+  <div class="etiq" style="left:51%;top:2%">Calque</div>
+  <div class="etiq" style="left:1%;top:52%">Effacé</div>
+  <div class="etiq" style="left:51%;top:52%">Calque seul</div>
 </div>
-<div class="commandes">
-  <div class="modes" role="group" aria-label="Ce qu'on regarde">
-    <button data-mode="original" aria-pressed="true">Original</button>
-    <button data-mode="calque">Calque</button>
-    <button data-mode="efface">Effacé</button>
-    <button data-mode="seul">Calque seul</button>
-    <button data-mode="glisser">Avant | après</button>
-    <button data-mode="quatre">Les quatre</button>
-  </div>
-  <div class="lecture">
-    <button id="pause" aria-label="Pause">Pause</button>
-    <button id="ralenti" aria-pressed="false">Ralenti</button>
-  </div>
-</div>
-<p class="explication" id="explication"></p>
+<p class="legende"><b>Original</b> : le plan tel qu'il a été tourné. <b>Calque</b> : en rose, ce que l'outil a détouré, les personnes à retirer avec ce qu'elles tiennent et leur ombre. <b>Effacé</b> : le plan livré. <b>Calque seul</b> : ce qui est repeint, et rien d'autre (le damier est transparent) ; c'est le fichier livré au monteur, à poser sur le rush.</p>
 
 <div class="plans" id="plans" role="group" aria-label="Choisir un plan"></div>
 
@@ -161,9 +132,9 @@
 </div>
 
 <script>
-// Chaque plan est une seule vidéo, mosaïque 2 × 2 (fabriquée par effaceur/poof/fabriquer.py) :
-// en haut à gauche l'original, en haut à droite le calque, en bas à gauche l'effacé, en bas à droite le calque seul.
-// Une seule vidéo pour les quatre vues : elles restent synchrones à l'image près.
+{
+// Chaque plan est une vidéo en mosaïque 2 × 2 (fabriquée par effaceur/poof/fabriquer.py) : en haut à gauche
+// l'original, en haut à droite le calque, en bas à gauche l'effacé, en bas à droite le calque seul.
 const VIDEOS = "/poof/videos/";  // copie de gildasfremont/effaceur, poof/index.html (descend : la source est là-bas)
 const PLANS = [
   { id: "08_barrage_4s_1280", titre: "Barrage", qui: "le pilote et son ombre ; son matériel reste" },
@@ -172,117 +143,23 @@ const PLANS = [
   { id: "02_pre_drone_monte_4s_1280", titre: "Pré, vu d'en haut", qui: "le pilote et son ombre" },
   { id: "05_desert_falaise_8s_1280", titre: "Falaise du désert", qui: "les deux personnes sur la crête ; leur sac reste" },
 ];
-const MODES = {
-  original: { tuile: [0, 0], texte: "<b>Original.</b> Le plan tel qu'il a été tourné." },
-  calque:   { tuile: [1, 0], texte: "<b>Calque.</b> En rose, ce que l'outil a détouré : les personnes à retirer, avec ce qu'elles tiennent et leur ombre. Les autres restent." },
-  efface:   { tuile: [0, 1], texte: "<b>Effacé.</b> Le plan livré : le calque posé sur le rush, le décor reconstitué là où elles étaient." },
-  seul:     { tuile: [1, 1], texte: "<b>Calque seul.</b> Ce qui est repeint, et rien d'autre (le damier est transparent) : c'est le fichier livré au monteur, à poser sur le rush. Le reste de l'image n'est pas touché." },
-  glisser:  { texte: "<b>Avant | après.</b> Faites glisser la barre : à gauche l'original, à droite l'effacé." },
-  quatre:   { texte: "<b>Les quatre vues</b>, sur les mêmes images." },
-};
-
-const video = document.createElement("video");
-video.muted = true; video.loop = true; video.playsInline = true; video.preload = "auto"; 
-video.setAttribute("playsinline", "");
-const toile = document.getElementById("toile"), ctx = toile.getContext("2d");
-const ecran = document.getElementById("ecran"), poignee = document.getElementById("poignee");
-const explication = document.getElementById("explication");
-const chargement = document.getElementById("chargement");
-let mode = "original", plan = PLANS[0], coupe = 0.5, pret = false;
-
-function dessiner() {
-  if (!pret) return;
-  const W = video.videoWidth / 2, H = video.videoHeight / 2;
-  if (toile.width !== W) { toile.width = W; toile.height = H; }
-  if (mode === "quatre") {
-    ctx.drawImage(video, 0, 0, W * 2, H * 2, 0, 0, W, H);
-  } else if (mode === "glisser") {
-    const x = Math.round(W * coupe);
-    ctx.drawImage(video, 0, 0, x, H, 0, 0, x, H);                     // original
-    if (x < W) ctx.drawImage(video, x, H, W - x, H, x, 0, W - x, H);  // effacé
-  } else {
-    const [c, l] = MODES[mode].tuile;
-    ctx.drawImage(video, c * W, l * H, W, H, 0, 0, W, H);
-  }
-}
-function boucle() {
-  dessiner();
-  if ("requestVideoFrameCallback" in video) video.requestVideoFrameCallback(boucle);
-  else requestAnimationFrame(boucle);
-}
-
-function choisirMode(m) {
-  mode = m;
-  document.querySelectorAll(".modes button").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === m));
-  ecran.classList.toggle("quatre", m === "quatre");
-  ecran.classList.toggle("glisser", m === "glisser");
-  explication.innerHTML = MODES[m].texte;
-  poignee.style.left = (coupe * 100) + "%";
-  dessiner();
-}
-function choisirPlan(p) {
-  plan = p; pret = false;
-  chargement.style.display = "grid";
-  document.querySelectorAll(".plans button").forEach(b => b.setAttribute("aria-pressed", b.dataset.id === p.id));
+const video = document.getElementById("video");
+const zone = document.getElementById("plans");
+function choisir(p) {
+  for (const b of zone.children) b.setAttribute("aria-pressed", b.dataset.id === p.id);
+  video.poster = VIDEOS + p.id + ".jpg";
   video.src = VIDEOS + p.id + ".mp4";
   video.play().catch(() => {});
 }
-video.addEventListener("loadeddata", () => { pret = true; chargement.style.display = "none"; dessiner(); });
-video.addEventListener("seeked", dessiner);
-
-// la liste des plans
-const zone = document.getElementById("plans");
 for (const p of PLANS) {
   const b = document.createElement("button");
   b.dataset.id = p.id;
-  b.innerHTML = `<div class="vignette" style="background-image:url(${VIDEOS}${p.id}.jpg)"></div>
-    <div class="nom">${p.titre}<small>${p.qui}</small></div>`;
-  b.addEventListener("click", () => choisirPlan(p));
+  b.innerHTML = `<div class="vignette" style="background-image:url(${VIDEOS}${p.id}.jpg)"></div><div class="nom">${p.titre}<small>${p.qui}</small></div>`;
+  b.addEventListener("click", () => choisir(p));
   zone.appendChild(b);
 }
-
-// les modes, au clic et au clavier (1 à 6)
-document.querySelectorAll(".modes button").forEach(b => b.addEventListener("click", () => choisirMode(b.dataset.mode)));
-const ordre = Object.keys(MODES);
-document.addEventListener("keydown", e => {
-  if (e.target.closest("input, textarea")) return;
-  const i = parseInt(e.key, 10);
-  if (i >= 1 && i <= ordre.length) choisirMode(ordre[i - 1]);
-  if (e.key === " " && e.target === document.body) { e.preventDefault(); basculer(); }
-  if (mode === "glisser" && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
-    coupe = Math.min(1, Math.max(0, coupe + (e.key === "ArrowLeft" ? -0.05 : 0.05)));
-    poignee.style.left = (coupe * 100) + "%"; poignee.setAttribute("aria-valuenow", Math.round(coupe * 100)); dessiner();
-  }
-});
-
-// la barre avant | après
-function glisserA(e) {
-  const r = ecran.getBoundingClientRect();
-  coupe = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
-  poignee.style.left = (coupe * 100) + "%"; poignee.setAttribute("aria-valuenow", Math.round(coupe * 100));
-  dessiner();
+choisir(PLANS[0]);
 }
-let tient = false;
-ecran.addEventListener("pointerdown", e => { if (mode !== "glisser") return; tient = true; ecran.setPointerCapture(e.pointerId); glisserA(e); });
-ecran.addEventListener("pointermove", e => { if (mode === "glisser" && (tient || e.pointerType === "mouse")) glisserA(e); });
-ecran.addEventListener("pointerup", () => { tient = false; });
-
-// lecture
-const pause = document.getElementById("pause"), ralenti = document.getElementById("ralenti");
-function basculer() {
-  if (video.paused) { video.play(); pause.textContent = "Pause"; pause.setAttribute("aria-label", "Pause"); }
-  else { video.pause(); pause.textContent = "Lecture"; pause.setAttribute("aria-label", "Lecture"); }
-}
-pause.addEventListener("click", basculer);
-ralenti.addEventListener("click", () => {
-  const on = video.playbackRate === 1;
-  video.playbackRate = on ? 0.25 : 1;
-  ralenti.setAttribute("aria-pressed", on);
-});
-
-choisirMode("original");
-choisirPlan(PLANS[0]);
-boucle();
 </script>
 </body>
 </html>
