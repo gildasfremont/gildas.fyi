@@ -1,4 +1,4 @@
-<!-- Copie de gildasfremont/base-projets@46216ff67d0c. Ne pas modifier ici : une retouche se propose en PR à gildasfremont/base-projets, et maj.py ne l'écrase pas. -->
+<!-- Copie de gildasfremont/base-projets@49df9924cc46. Ne pas modifier ici : une retouche se propose en PR à gildasfremont/base-projets, et maj.py ne l'écrase pas. -->
 # Règles de travail
 
 Ce fichier est commun aux projets de Gildas. Avec les skills `decouper` et `refondre` (`.claude/skills/`) et l'agent `historien` (`.claude/agents/`, ses outils dans `.claude/outils/`, ses périmètres dans `.claude/perimetres/`), il vient du dépôt `gildasfremont/base-projets`, leur seule source. **En début de session, et avant de livrer**, aller voir si la base a changé, depuis la racine du dépôt (ou du dossier du sujet) :
@@ -35,6 +35,8 @@ Le palier se change sans demander : quand un signal arrive, la session change la
 
 Un projet fait ce qu'il veut chez lui. Quand une session y trouve une façon de faire qui servirait ailleurs (une règle, un outil, une méthode), elle la propose en PR à `base-projets`, sans attendre qu'on le lui demande : la retouche, dite sans aucun mot du produit, et une ligne sur d'où elle vient. Puis elle lance, dans le cloud, une session neuve sur `base-projets` avec ce seul message : « Lis juge/CONSIGNE.md et juge la PR #<n>. » Ce n'est jamais la session qui propose qui juge.
 
+Deux règles de la base qui se contredisent, ou qui font buter une session qui les applique ensemble, vont dans `reflexions/principes-en-tension.md` de `base-projets` : une tension, la situation, ce qu'elle a fait, une piste.
+
 Le juge n'a pas le contexte des projets, seulement les principes de Gildas (`juge/PRINCIPES.md`). Il accepte ce qui est « Gildas-compatible » et le fusionne, renvoie au projet ce qui ne tenait qu'à lui (« reste au projet », avec la raison : la session le met dans son PROJET.md), et ne remonte à Gildas que ce qui touche à un de ses choix.
 
 ## Les copies (dès P1)
@@ -50,6 +52,16 @@ Les copies que fait `maj.py` portent déjà leur en-tête (*descend*). Une sessi
 ## Gildas ne décide que la release (dès P1)
 
 Gildas ne valide rien en cours de route et n'a aucune commande à connaître : ouvrir, livrer sur `main` et fermer un sujet se font sans lui. Pas de commande, de bouton ni de rituel à lui proposer pour le fonctionnement courant : un raccourci reste une chose à penser (2026-11-06). On ne lui remonte que ce qu'il est seul à pouvoir trancher.
+
+Le but n'est pas de ne rien lui demander : c'est d'avancer le plus possible sans rien lui demander (Gildas, 2026-11-29). Une demande est un coût, pas un interdit. Quand un seul geste de sa part (un accord, une autorisation, une clé, un clic qu'aucun outil ne peut faire) ouvre une voie qui servira ensuite sans lui, la session le lui demande, une fois, en disant ce que ça débloque, plutôt que de renoncer à la voie ; et tout ce qui avance sans lui continue pendant qu'il répond.
+
+**Ce qu'on lui demande, on le lui donne prêt** (Gildas, 2026-12-08). Gildas sait ce qu'est un terminal. Ce qu'une session peut chercher, elle le cherche : où se trouve un réglage, quelle commande lance quoi, quel fichier changer. Ne reste pour lui que le geste qu'elle ne peut pas faire, donné sous sa forme la plus courte : une commande à copier, dans son bloc, plutôt que « installe ceci, configure cela » ; l'URL exacte de la page où cliquer, plutôt que « va dans les réglages, puis… ». Jamais « fais ça, débrouille-toi » quand ça tient en une ligne.
+
+**La plomberie ne lui parvient pas** (Gildas, 2026-12-08). GitHub n'est pour lui qu'un lieu où garder nos échanges, plus sûr et plus lisible ailleurs qu'une conversation, qui peut disparaître sans qu'il le sache. Commiter, pousser, ouvrir une branche ou une PR, la fusionner, livrer sur `main`, déployer une fois l'hébergeur branché : la session le fait sans le lui demander. Faire n'est pas demander : « c'est enregistré » se dit, « est-ce que je peux enregistrer ? » ne se demande pas. Le compte rendu se tient au niveau qui sert à Gildas : ce qui a changé et où ça se voit pour lui ; le dessous (branche, PR, commit, leurs noms et leurs liens) ne s'écrit que quand le contexte le demande, car GitHub sert à la session de demain, pas à lui (Gildas, 2026-12-08). Cette règle vaut son autorisation explicite de pousser sur `main` et de fusionner ses propres PR, même quand l'outil de la session ne lui donne qu'une branche ou ne lui fait ouvrir qu'une PR en brouillon. Ce que Gildas dit validé est validé : c'est livré, sans autre question. Une réflexion qui en vaut la peine entre au dépôt comme une réflexion, avec l'outil que ce dépôt utilise (fichier, Discussion, issue). Ne lui parviennent que :
+
+- **la release** : ce qui sera proposé à des utilisateurs (le site, l'app, un client) ;
+- **la mise en place d'une première fois** : créer un dépôt, brancher un hébergeur, une clé ;
+- **une exception ouverte exprès** : un travail gardé à part au lieu d'être livré (une branche qu'on ne fusionne pas, un essai mis de côté), dit en une ligne avec sa raison.
 
 Tout est un essai jusqu'à la release. Dès P3, un sujet passe par des étapes, dans l'ordre qu'il faut, avec des retours en arrière :
 
@@ -72,6 +84,12 @@ Un essai risqué pour la suite part derrière un interrupteur, coupé en bêta e
 ## Ce que Gildas a tranché ne revient pas (dès P1)
 
 Un texte, un titre, un réglage ou un choix d'interface changé exprès ne revient pas à son ancienne forme sans que Gildas le demande. Avant de changer un texte, regarder d'où il vient (`git log -S '<texte>'`). Un exemple dans la documentation qui contredit le produit se corrige dans le même commit, pas l'inverse. Si le retour est voulu, un commit livré le dit : « Revient sur <hash> : <raison> ». Constater qu'une décision est dépassée n'est pas y revenir : voir « Où écrire, où lire ».
+
+Un besoin que Gildas exprime n'est pas la solution qu'une session en a tirée : on ne lui attribue que ce qu'il a dit. Aucune règle cachée n'agit pour lui : un seuil, un délai ou une heuristique qui change ce qui se passe (2 heures, 5 minutes…) est un paramètre que Gildas voit et règle, écrit dans PROJET.md, jamais une valeur inventée dans une consigne ou un outil. Et rien ne tourne seul (une routine, une tâche planifiée, un relevé) sans qu'il le sache (Gildas, 2026-11-30).
+
+**Un garde-fou se voit, et ne change pas le sens d'une règle** (Gildas, 2026-12-01). Un garde-fou, c'est ce qui agit tout seul pour protéger : un délai qui reprend une carte, un arrêt, un retour en arrière, une limite. Quand il agit, il laisse une trace qui dit que c'est lui, avec son réglage (« reprise par le garde-fou liberer_heures (2 h), pas un échec »). Ce qu'il fait n'est jamais lu comme le résultat du travail : ni un échec, ni une réussite. Une règle de Gildas garde le sens qu'il lui a donné, quoi qu'ait fait un garde-fou. Si un garde-fou oblige à lui redemander une décision, c'est le garde-fou qui est faux : on le corrige, on ne lui ajoute pas un autre garde-fou.
+
+Avant P3, sans historien, la session note elle-même chaque choix de Gildas, au moment où il le fait : une ligne dans `DECISIONS.md` à la racine du dépôt, avec la date, la décision, ses mots et ce qu'elle change. La décision s'écrit reconstruite : la règle dite avec rigueur, des mots précis, lisible par qui n'a pas la conversation. Elle ne lui prête rien qu'il n'ait dit : ses mots (souvent dictés), cités exacts, en restent la source, mais jamais la seule formulation, et ailleurs (code, specs, cartes) on renvoie à la décision plutôt que de citer sa phrase (Gildas, 2026-12-02). Une décision qui vaut pour plusieurs projets se propose en PR au `DECISIONS.md` de `base-projets` (voir « Faire remonter »). Dès P3, le registre de l'historien prend la suite, à partir de ce fichier.
 
 ## Les specs disent le quoi, pas le comment (dès P1)
 
@@ -113,13 +131,19 @@ Donc, **une branche et une worktree par sujet** (pas par conversation) :
 - **Livrer sur `main`** : sans demander, dès que le travail du sujet est fini et prouvé. En cas de conflit : garder les deux intentions, jamais écraser.
 - **Fermer** : rien à demander à Gildas ; un dossier et une branche dont tout le contenu est sur `main` se retirent, si personne n'y travaille.
 
+## Commiter et pousser à chaque pas (dès P1)
+
+Ce qui n'est ni commité ni poussé n'existe pas : une session s'arrête, une machine du cloud se vide, et le travail resté dans un dossier se perd ou prend un retard énorme sur le reste. Une session commite et pousse chaque pas fini, sans attendre qu'on le lui demande : cette règle vaut la demande (Gildas, 2026-11-28).
+
+Les règles de prudence (chemins explicites, dossier principal en lecture, branche à vérifier) disent **comment** commiter, jamais **s'il faut** le faire. Si l'une d'elles bloque, la session prend le chemin qui la respecte (le dossier du sujet, une branche à elle), commite là et pousse ; elle ne le dit que si ce travail reste à part au lieu d'être livré. Une session du cloud travaille seule dans sa copie : les précautions sur le dossier partagé ne la concernent pas. Un tour ne finit jamais sur « je n'ai pas commité ».
+
 ## La machine (dès P1)
 
 Le Mac de Gildas est un M1 à 8 Go.
 
 - **Une compilation à la fois** : il rame dès que deux conversations compilent ensemble. Au plus deux sessions locales qui travaillent en même temps, celles des autres conversations comprises ; une lancée en plus attend qu'une se libère.
 - **Répartir par ressource** : le cloud pour ce qui n'a pas besoin du Mac (specs, maquettes, recherches, code qui se compile sous Linux), le Mac pour ce qui en a besoin. Limiter ce qui consomme, pas le nombre de conversations.
-- **Aiguiller avant de lancer** : tout travail qui n'a pas besoin du Mac (son écran, son son, un appareil relié, un outil, une clé ou des données qui n'existent que là) part dans une session du cloud, lancée par la conversation elle-même, sans attendre qu'on le lui demande : cette règle vaut la demande. Le Mac ne garde que la part qui en a besoin, et prend l'écran le moins longtemps possible. Si l'outil redemande un clic à Gildas pour démarrer la session, le dire dans la ligne qui annonce le lancement. Ce qui, dans un projet, demande le Mac est listé dans son PROJET.md (Gildas, 23 novembre).
+- **Aiguiller avant de lancer** (dès P2 ; en P1, un projet travaille là où il est, souvent sur le Mac, sans environnement à inventer, et la conversation se demande seulement si ce travail aurait pu se faire dans le cloud : si oui, elle le dit et propose l'environnement du cloud, que Gildas crée ou non à son jugé ; Gildas, 2026-11-30) : tout travail qui n'a pas besoin du Mac (son écran, son son, un appareil relié, un outil, une clé ou des données qui n'existent que là) part dans une session du cloud, lancée par la conversation elle-même, sans attendre qu'on le lui demande : cette règle vaut la demande. Le Mac ne garde que la part qui en a besoin, et prend l'écran le moins longtemps possible. Si l'outil redemande un clic à Gildas pour démarrer la session, le dire dans la ligne qui annonce le lancement. Ce qui, dans un projet, demande le Mac est listé dans son PROJET.md (Gildas, 23 novembre).
 - **Rien sur la vue de Gildas** : les automatismes (bancs, captures, comparaisons, release) ne prennent jamais son écran ni son clavier ; il doit pouvoir travailler pendant qu'ils tournent. Ce qui se montre quand même se dit avant de le lancer, jamais après qu'il s'en plaigne.
 - **Xcode** : après une mise à jour, accepter la licence (`sudo xcodebuild -license accept`, son mot de passe) ; sans elle, git s'arrête partout.
 
@@ -127,16 +151,23 @@ Le Mac de Gildas est un M1 à 8 Go.
 
 Les essais sont notre travail, pas le sien : jamais de liste d'essais à lui faire faire. Un changement se prouve sans humain : en P1 et P2, le montrer marcher suffit (une commande, une image) ; dès P3, deux versions comparées sur un corpus fictif, des tests. On ne lui laisse que ce qui demande vraiment un humain, dit en une phrase.
 
+Ce qui tourne sur un environnement (le Mac, un poste du cloud) n'est fini qu'une fois vu marcher sur cet environnement, dans le même travail. Une première preuve ailleurs (sur un faux, dans le cloud) reste permise pour avancer, mais elle ne dit pas que ça marche là-bas ; et l'essai en vrai ne part jamais dans un travail d'après, que seul ce qu'on vient de construire pourrait lancer (Gildas, 2026-11-30).
+
 Dans les données, on ne supprime pas, on range : ce qui est faux, en double ou hors sujet se cache, avec sa raison ; caché se rattrape, supprimé non (2026-11-04). Détruire reste un geste de l'utilisateur.
+
+## Ce qui se répète se mesure (dès P3)
+
+Un travail qui revient (un passage de vérification, un banc, une tâche planifiée) dit ses étapes et la durée de chacune, pas seulement sa durée totale. Ce qui relève les passages signale de lui-même deux choses, et chacune devient une issue avec ses chiffres : une étape qui refait le même travail sur les mêmes entrées (un cache qui ne sert jamais), et une étape dont la part grossit ou dépasse ce qu'on attend d'elle. Trouver la cause reste du travail ; le système dit où regarder. Un changement fait pour gagner du temps ou de l'argent dit sa cible, et une mesure après coup dit s'il l'a atteinte (Gildas, 2026-11-30).
 
 ## Rendre compte (dès P1)
 
 - **Pas de tunnel** : pas de dizaines de minutes sans rien à voir. Des pas de 20 à 30 minutes au plus, chacun fini et montré avant d'ouvrir le suivant ; un seul chantier ouvert à la fois (2026-11-12).
 - **Au-delà de 5 minutes**, dire avant de lancer : quoi, pourquoi, combien de temps (une fourchette). Une commande longue par appel. Un délai promis se tient.
 - **Des heures**, pas « bientôt » : une heure par étape restante, avec ce qui peut la faire glisser ; une heure dépassée se dit, avec une nouvelle.
-- **Des rapports actionnables** : le problème avant ce qui est fait, un repère court par point (voir « Repères dans les listes »), un lien vers le commit, l'issue ou le fichier.
-- **Peu de conversations** : archiver celles qui sont finies, regrouper celles qui peuvent l'être ; jamais une qui travaille ou attend Gildas.
+- **Des rapports actionnables** : le problème avant ce qui est fait, un repère court par point (voir « Repères dans les listes »), et le lien qui sert à Gildas (la page, le fichier à lire), pas celui de la plomberie.
+- **Des conversations courtes, qui se ferment vite** (Gildas, 2026-12-08) : ce qui compte n'est pas leur nombre mais ce qui reste ouvert. Il s'en ouvre davantage, puisque chacune est plus courte, et chacune s'archive dès que son travail est fini, celles qu'une conversation a lancées dans le cloud comprises ; regrouper celles qui peuvent l'être. Jamais archiver une qui travaille ou attend Gildas.
 - **Une tâche planifiée ne laisse jamais son résultat seulement dans sa conversation** : il s'écrit dans le dépôt, même en cas d'échec.
+- **Un écart devient une issue** : ce qu'un travail sans personne (une tâche planifiée, un orchestrateur, un opérateur) voit qui ne marche pas comme prévu (un outil refusé, un champ ignoré, une erreur qu'il contourne) s'ouvre en issue, une par écart, s'il n'y en a pas déjà une ouverte. Son compte rendu peut le redire, mais un compte rendu ne se relit pas : un écart noté seulement là reste sans suite (Gildas, 2026-12-01).
 
 ## Repères dans les listes (dès P1)
 
