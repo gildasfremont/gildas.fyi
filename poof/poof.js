@@ -4,8 +4,6 @@
 // <id>_v.mp4 en colonne pour les téléphones, et leur première image (<id>_h.jpg, <id>_v.jpg) pour l'attente.
 const POOF_VIDEOS = "/poof/videos/";
 const POOF_PLANS = [
-  { id: "foret-proche", pexels: 7624696,
-    pourquoi: "<b>Un homme passe à un mètre de l'objectif</b> et cache la moitié de l'image : le groupe qu'il masquait revient entier, la forêt derrière aussi." },
   { id: "crete", pexels: 3025612,
     pourquoi: "<b>Le drone décolle au milieu de l'équipe</b> : trois personnes et leurs ombres quittent la roche, le sac posé à leurs pieds reste." },
   { id: "barrage", pexels: 10577105,
@@ -14,6 +12,8 @@ const POOF_PLANS = [
     pourquoi: "<b>Une ombre nette sur du béton peint</b> : le pilote part avec son ombre, les lignes jaunes continuent sous lui." },
   { id: "sentier", pexels: 7624691,
     pourquoi: "<b>On n'efface qu'une personne d'un groupe</b> : celle du fond, qui passe derrière les autres. Les autres restent." },
+  { id: "foret-proche", pexels: 7624696,
+    pourquoi: "<b>Un homme passe à un mètre de l'objectif</b> et cache la moitié de l'image : le groupe qu'il masquait revient entier, la forêt derrière aussi." },
   { id: "ponton", pexels: 7624692,
     pourquoi: "<b>Caméra à l'épaule, derrière un groupe</b> : la personne la plus proche part, la rambarde du ponton revient derrière elle." },
   { id: "plage", pexels: 7624717,
