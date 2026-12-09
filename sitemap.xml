@@ -5,292 +5,602 @@
     <loc>https://gildas.fyi/</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/"/>
-    <lastmod>2026-04-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/"/>
+    <lastmod>2026-11-26</lastmod>
   </url>
   <url>
     <loc>https://gildas.fyi/en/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/"/>
-    <lastmod>2026-04-07</lastmod>
-  </url>
-  <url>
-    <loc>https://gildas.fyi/parti-pris-logiciel</loc>
-    <lastmod>2026-04-07</lastmod>
-  </url>
-  <url>
-    <loc>https://gildas.fyi/unsolicited-redesign-luko</loc>
-    <lastmod>2026-04-07</lastmod>
-  </url>
-  <url>
-    <loc>https://gildas.fyi/audit-ubaq-methode</loc>
-    <lastmod>2026-04-07</lastmod>
-  </url>
-  <url>
-    <loc>https://gildas.fyi/paradoxe-solow-ia</loc>
-    <lastmod>2026-04-07</lastmod>
-  </url>
-  <url>
-    <loc>https://gildas.fyi/impersonation-pattern</loc>
-    <lastmod>2026-04-07</lastmod>
-  </url>
-  <url>
-    <loc>https://gildas.fyi/gmail-etats-binaires</loc>
-    <lastmod>2026-04-07</lastmod>
-  </url>
-  <url>
-    <loc>https://gildas.fyi/think-different-write-smarter</loc>
-    <lastmod>2026-04-07</lastmod>
-  </url>
-  <url>
-    <loc>https://gildas.fyi/vous-navez-pas-besoin-dun-pm</loc>
-    <lastmod>2026-04-07</lastmod>
-  </url>
-  <url>
-    <loc>https://gildas.fyi/etude-de-cas-luko</loc>
-    <lastmod>2026-04-07</lastmod>
-  </url>
-  <url>
-    <loc>https://gildas.fyi/en/audit-ubaq-methode</loc>
-  </url>
-  <url>
-    <loc>https://gildas.fyi/en/conformite-fonctionnalite</loc>
-  </url>
-  <url>
-    <loc>https://gildas.fyi/en/etude-de-cas-luko</loc>
-  </url>
-  <url>
-    <loc>https://gildas.fyi/en/gmail-etats-binaires</loc>
-  </url>
-  <url>
-    <loc>https://gildas.fyi/en/impersonation-pattern</loc>
-  </url>
-  <url>
-    <loc>https://gildas.fyi/en/index</loc>
-  </url>
-  <url>
-    <loc>https://gildas.fyi/en/paradoxe-solow-ia</loc>
-  </url>
-  <url>
-    <loc>https://gildas.fyi/en/parti-pris-logiciel</loc>
-  </url>
-  <url>
-    <loc>https://gildas.fyi/en/rapport-si-essec</loc>
-  </url>
-  <url>
-    <loc>https://gildas.fyi/en/think-different-write-smarter</loc>
-  </url>
-  <url>
-    <loc>https://gildas.fyi/en/unsolicited-redesign-luko</loc>
-  </url>
-  <url>
-    <loc>https://gildas.fyi/en/vitesse-vision</loc>
-  </url>
-  <url>
-    <loc>https://gildas.fyi/en/vous-navez-pas-besoin-dun-pm</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/"/>
+    <lastmod>2026-11-26</lastmod>
   </url>
   <url>
     <loc>https://gildas.fyi/portfolio</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/portfolio"/>
+    <lastmod>2026-11-16</lastmod>
   </url>
   <url>
-    <loc>https://gildas.fyi/portfolio/impersonation</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio/impersonation"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio/impersonation"/>
-  </url>
-  <url>
-    <loc>https://gildas.fyi/portfolio/formation</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio/formation"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio/formation"/>
-  </url>
-  <url>
-    <loc>https://gildas.fyi/portfolio/navigation</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio/navigation"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio/navigation"/>
-  </url>
-  <url>
-    <loc>https://gildas.fyi/portfolio/cross-sell</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio/cross-sell"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio/cross-sell"/>
-  </url>
-  <url>
-    <loc>https://gildas.fyi/portfolio/rungle</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio/rungle"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio/rungle"/>
+    <loc>https://gildas.fyi/en/portfolio</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/portfolio"/>
+    <lastmod>2026-11-16</lastmod>
   </url>
   <url>
     <loc>https://gildas.fyi/portfolio/chunk</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio/chunk"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio/chunk"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/portfolio/chunk"/>
+    <lastmod>2026-11-03</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/en/portfolio/chunk</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio/chunk"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio/chunk"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/portfolio/chunk"/>
+    <lastmod>2026-11-03</lastmod>
   </url>
   <url>
     <loc>https://gildas.fyi/portfolio/conformite-pharma</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio/conformite-pharma"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio/conformite-pharma"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/portfolio/conformite-pharma"/>
+    <lastmod>2026-11-03</lastmod>
   </url>
   <url>
-    <loc>https://gildas.fyi/portfolio/synaxe</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio/synaxe"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio/synaxe"/>
+    <loc>https://gildas.fyi/en/portfolio/conformite-pharma</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio/conformite-pharma"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio/conformite-pharma"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/portfolio/conformite-pharma"/>
+    <lastmod>2026-11-03</lastmod>
   </url>
   <url>
-    <loc>https://gildas.fyi/portfolio/ornikar</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio/ornikar"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio/ornikar"/>
+    <loc>https://gildas.fyi/portfolio/cross-sell</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio/cross-sell"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio/cross-sell"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/portfolio/cross-sell"/>
+    <lastmod>2026-11-16</lastmod>
   </url>
   <url>
-    <loc>https://gildas.fyi/portfolio/guinet</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio/guinet"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio/guinet"/>
+    <loc>https://gildas.fyi/en/portfolio/cross-sell</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio/cross-sell"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio/cross-sell"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/portfolio/cross-sell"/>
+    <lastmod>2026-11-16</lastmod>
   </url>
   <url>
-    <loc>https://gildas.fyi/portfolio/monbanquet</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio/monbanquet"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio/monbanquet"/>
+    <loc>https://gildas.fyi/portfolio/formation</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio/formation"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio/formation"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/portfolio/formation"/>
+    <lastmod>2026-11-03</lastmod>
   </url>
   <url>
-    <loc>https://gildas.fyi/portfolio/revue-salaires</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio/revue-salaires"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio/revue-salaires"/>
-  </url>
-  <url>
-    <loc>https://gildas.fyi/portfolio/roles</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio/roles"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio/roles"/>
-  </url>
-  <url>
-    <loc>https://gildas.fyi/portfolio/ubaq</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio/ubaq"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio/ubaq"/>
-  </url>
-  <url>
-    <loc>https://gildas.fyi/portfolio/luko</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio/luko"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio/luko"/>
+    <loc>https://gildas.fyi/en/portfolio/formation</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio/formation"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio/formation"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/portfolio/formation"/>
+    <lastmod>2026-11-03</lastmod>
   </url>
   <url>
     <loc>https://gildas.fyi/portfolio/getpro</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio/getpro"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio/getpro"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/portfolio/getpro"/>
+    <lastmod>2026-11-03</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/en/portfolio/getpro</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio/getpro"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio/getpro"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/portfolio/getpro"/>
+    <lastmod>2026-11-03</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/portfolio/guinet</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio/guinet"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio/guinet"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/portfolio/guinet"/>
+    <lastmod>2026-11-16</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/en/portfolio/guinet</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio/guinet"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio/guinet"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/portfolio/guinet"/>
+    <lastmod>2026-11-16</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/portfolio/impersonation</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio/impersonation"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio/impersonation"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/portfolio/impersonation"/>
+    <lastmod>2026-11-03</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/en/portfolio/impersonation</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio/impersonation"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio/impersonation"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/portfolio/impersonation"/>
+    <lastmod>2026-11-03</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/portfolio/luko</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio/luko"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio/luko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/portfolio/luko"/>
+    <lastmod>2026-11-03</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/en/portfolio/luko</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio/luko"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio/luko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/portfolio/luko"/>
+    <lastmod>2026-11-03</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/portfolio/monbanquet</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio/monbanquet"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio/monbanquet"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/portfolio/monbanquet"/>
+    <lastmod>2026-11-16</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/en/portfolio/monbanquet</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio/monbanquet"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio/monbanquet"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/portfolio/monbanquet"/>
+    <lastmod>2026-11-16</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/portfolio/navigation</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio/navigation"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio/navigation"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/portfolio/navigation"/>
+    <lastmod>2026-11-16</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/en/portfolio/navigation</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio/navigation"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio/navigation"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/portfolio/navigation"/>
+    <lastmod>2026-11-16</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/portfolio/ornikar</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio/ornikar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio/ornikar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/portfolio/ornikar"/>
+    <lastmod>2026-11-16</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/en/portfolio/ornikar</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio/ornikar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio/ornikar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/portfolio/ornikar"/>
+    <lastmod>2026-11-16</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/portfolio/revue-salaires</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio/revue-salaires"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio/revue-salaires"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/portfolio/revue-salaires"/>
+    <lastmod>2026-11-03</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/en/portfolio/revue-salaires</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio/revue-salaires"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio/revue-salaires"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/portfolio/revue-salaires"/>
+    <lastmod>2026-11-03</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/portfolio/roles</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio/roles"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio/roles"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/portfolio/roles"/>
+    <lastmod>2026-11-03</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/en/portfolio/roles</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio/roles"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio/roles"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/portfolio/roles"/>
+    <lastmod>2026-11-03</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/portfolio/rungle</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio/rungle"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio/rungle"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/portfolio/rungle"/>
+    <lastmod>2026-11-16</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/en/portfolio/rungle</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio/rungle"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio/rungle"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/portfolio/rungle"/>
+    <lastmod>2026-11-16</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/portfolio/synaxe</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio/synaxe"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio/synaxe"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/portfolio/synaxe"/>
+    <lastmod>2026-11-03</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/en/portfolio/synaxe</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio/synaxe"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio/synaxe"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/portfolio/synaxe"/>
+    <lastmod>2026-11-03</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/portfolio/ubaq</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio/ubaq"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio/ubaq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/portfolio/ubaq"/>
+    <lastmod>2026-11-03</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/en/portfolio/ubaq</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/portfolio/ubaq"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/portfolio/ubaq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/portfolio/ubaq"/>
+    <lastmod>2026-11-03</lastmod>
   </url>
   <url>
     <loc>https://gildas.fyi/experimental</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/experimental"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/experimental"/>
-  </url>
-  <url>
-    <loc>https://gildas.fyi/experimental/plateaux-de-londres</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/experimental/plateaux-de-londres"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/experimental/plateaux-de-londres"/>
-  </url>
-  <url>
-    <loc>https://gildas.fyi/experimental/callrecorder</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/experimental/callrecorder"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/experimental/callrecorder"/>
-  </url>
-  <url>
-    <loc>https://gildas.fyi/experimental/copropriete</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/experimental/copropriete"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/experimental/copropriete"/>
-  </url>
-  <url>
-    <loc>https://gildas.fyi/experimental/recherche-emploi</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/experimental/recherche-emploi"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/experimental/recherche-emploi"/>
-  </url>
-  <url>
-    <loc>https://gildas.fyi/experimental/futurun</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/experimental/futurun"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/experimental/futurun"/>
-  </url>
-  <url>
-    <loc>https://gildas.fyi/experimental/recettes</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/experimental/recettes"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/experimental/recettes"/>
-  </url>
-  <url>
-    <loc>https://gildas.fyi/experimental/planchettes</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/experimental/planchettes"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/experimental/planchettes"/>
-  </url>
-  <url>
-    <loc>https://gildas.fyi/experimental/swisser</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/experimental/swisser"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/experimental/swisser"/>
-  </url>
-  <url>
-    <loc>https://gildas.fyi/experimental/campagne</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/experimental/campagne"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/experimental/campagne"/>
-  </url>
-  <url>
-    <loc>https://gildas.fyi/experimental/commentaire</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/experimental/commentaire"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/experimental/commentaire"/>
-  </url>
-  <url>
-    <loc>https://gildas.fyi/experimental/disciple</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/experimental/disciple"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/experimental/disciple"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/experimental"/>
+    <lastmod>2026-11-26</lastmod>
   </url>
   <url>
     <loc>https://gildas.fyi/en/experimental</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/experimental"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/experimental"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/experimental"/>
+    <lastmod>2026-11-26</lastmod>
   </url>
   <url>
-    <loc>https://gildas.fyi/en/experimental/plateaux-de-londres</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/experimental/plateaux-de-londres"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/experimental/plateaux-de-londres"/>
+    <loc>https://gildas.fyi/experimental/callrecorder</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/experimental/callrecorder"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/experimental/callrecorder"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/experimental/callrecorder"/>
+    <lastmod>2026-11-25</lastmod>
   </url>
   <url>
     <loc>https://gildas.fyi/en/experimental/callrecorder</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/experimental/callrecorder"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/experimental/callrecorder"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/experimental/callrecorder"/>
+    <lastmod>2026-11-25</lastmod>
   </url>
   <url>
-    <loc>https://gildas.fyi/en/experimental/copropriete</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/experimental/copropriete"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/experimental/copropriete"/>
-  </url>
-  <url>
-    <loc>https://gildas.fyi/en/experimental/recherche-emploi</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/experimental/recherche-emploi"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/experimental/recherche-emploi"/>
-  </url>
-  <url>
-    <loc>https://gildas.fyi/en/experimental/futurun</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/experimental/futurun"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/experimental/futurun"/>
-  </url>
-  <url>
-    <loc>https://gildas.fyi/en/experimental/recettes</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/experimental/recettes"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/experimental/recettes"/>
-  </url>
-  <url>
-    <loc>https://gildas.fyi/en/experimental/planchettes</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/experimental/planchettes"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/experimental/planchettes"/>
-  </url>
-  <url>
-    <loc>https://gildas.fyi/en/experimental/swisser</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/experimental/swisser"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/experimental/swisser"/>
+    <loc>https://gildas.fyi/experimental/campagne</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/experimental/campagne"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/experimental/campagne"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/experimental/campagne"/>
+    <lastmod>2026-11-13</lastmod>
   </url>
   <url>
     <loc>https://gildas.fyi/en/experimental/campagne</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/experimental/campagne"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/experimental/campagne"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/experimental/campagne"/>
+    <lastmod>2026-11-03</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/experimental/commentaire</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/experimental/commentaire"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/experimental/commentaire"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/experimental/commentaire"/>
+    <lastmod>2026-11-13</lastmod>
   </url>
   <url>
     <loc>https://gildas.fyi/en/experimental/commentaire</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/experimental/commentaire"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/experimental/commentaire"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/experimental/commentaire"/>
+    <lastmod>2026-11-03</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/experimental/copropriete</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/experimental/copropriete"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/experimental/copropriete"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/experimental/copropriete"/>
+    <lastmod>2026-11-13</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/en/experimental/copropriete</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/experimental/copropriete"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/experimental/copropriete"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/experimental/copropriete"/>
+    <lastmod>2026-11-03</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/experimental/disciple</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/experimental/disciple"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/experimental/disciple"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/experimental/disciple"/>
+    <lastmod>2026-11-13</lastmod>
   </url>
   <url>
     <loc>https://gildas.fyi/en/experimental/disciple</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/experimental/disciple"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/experimental/disciple"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/experimental/disciple"/>
+    <lastmod>2026-11-13</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/experimental/futurun</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/experimental/futurun"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/experimental/futurun"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/experimental/futurun"/>
+    <lastmod>2026-11-13</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/en/experimental/futurun</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/experimental/futurun"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/experimental/futurun"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/experimental/futurun"/>
+    <lastmod>2026-11-03</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/experimental/planchettes</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/experimental/planchettes"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/experimental/planchettes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/experimental/planchettes"/>
+    <lastmod>2026-11-25</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/en/experimental/planchettes</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/experimental/planchettes"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/experimental/planchettes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/experimental/planchettes"/>
+    <lastmod>2026-11-25</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/experimental/plateaux-de-londres</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/experimental/plateaux-de-londres"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/experimental/plateaux-de-londres"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/experimental/plateaux-de-londres"/>
+    <lastmod>2026-11-13</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/en/experimental/plateaux-de-londres</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/experimental/plateaux-de-londres"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/experimental/plateaux-de-londres"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/experimental/plateaux-de-londres"/>
+    <lastmod>2026-11-13</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/experimental/recettes</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/experimental/recettes"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/experimental/recettes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/experimental/recettes"/>
+    <lastmod>2026-11-25</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/en/experimental/recettes</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/experimental/recettes"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/experimental/recettes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/experimental/recettes"/>
+    <lastmod>2026-11-25</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/experimental/recherche-emploi</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/experimental/recherche-emploi"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/experimental/recherche-emploi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/experimental/recherche-emploi"/>
+    <lastmod>2026-11-13</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/en/experimental/recherche-emploi</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/experimental/recherche-emploi"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/experimental/recherche-emploi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/experimental/recherche-emploi"/>
+    <lastmod>2026-11-03</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/experimental/swisser</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/experimental/swisser"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/experimental/swisser"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/experimental/swisser"/>
+    <lastmod>2026-11-25</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/en/experimental/swisser</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/experimental/swisser"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/experimental/swisser"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/experimental/swisser"/>
+    <lastmod>2026-11-25</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/articles</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/articles"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/articles"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/articles"/>
+    <lastmod>2026-09-22</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/en/articles</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/articles"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/articles"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/articles"/>
+    <lastmod>2026-09-22</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/audit-ubaq-methode</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/audit-ubaq-methode"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/audit-ubaq-methode"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/audit-ubaq-methode"/>
+    <lastmod>2026-11-03</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/en/audit-ubaq-methode</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/audit-ubaq-methode"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/audit-ubaq-methode"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/audit-ubaq-methode"/>
+    <lastmod>2026-11-03</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/conformite-fonctionnalite</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/conformite-fonctionnalite"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/conformite-fonctionnalite"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/conformite-fonctionnalite"/>
+    <lastmod>2026-11-03</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/en/conformite-fonctionnalite</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/conformite-fonctionnalite"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/conformite-fonctionnalite"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/conformite-fonctionnalite"/>
+    <lastmod>2026-11-03</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/etude-de-cas-luko</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/etude-de-cas-luko"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/etude-de-cas-luko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/etude-de-cas-luko"/>
+    <lastmod>2026-11-03</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/en/etude-de-cas-luko</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/etude-de-cas-luko"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/etude-de-cas-luko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/etude-de-cas-luko"/>
+    <lastmod>2026-11-03</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/gmail-etats-binaires</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/gmail-etats-binaires"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/gmail-etats-binaires"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/gmail-etats-binaires"/>
+    <lastmod>2026-11-03</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/en/gmail-etats-binaires</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/gmail-etats-binaires"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/gmail-etats-binaires"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/gmail-etats-binaires"/>
+    <lastmod>2026-11-03</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/impersonation-pattern</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/impersonation-pattern"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/impersonation-pattern"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/impersonation-pattern"/>
+    <lastmod>2026-11-03</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/en/impersonation-pattern</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/impersonation-pattern"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/impersonation-pattern"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/impersonation-pattern"/>
+    <lastmod>2026-11-03</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/paradoxe-solow-ia</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/paradoxe-solow-ia"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/paradoxe-solow-ia"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/paradoxe-solow-ia"/>
+    <lastmod>2026-11-03</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/en/paradoxe-solow-ia</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/paradoxe-solow-ia"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/paradoxe-solow-ia"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/paradoxe-solow-ia"/>
+    <lastmod>2026-11-03</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/parti-pris-logiciel</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/parti-pris-logiciel"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/parti-pris-logiciel"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/parti-pris-logiciel"/>
+    <lastmod>2026-11-03</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/en/parti-pris-logiciel</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/parti-pris-logiciel"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/parti-pris-logiciel"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/parti-pris-logiciel"/>
+    <lastmod>2026-11-03</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/rapport-si-essec</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/rapport-si-essec"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/rapport-si-essec"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/rapport-si-essec"/>
+    <lastmod>2026-11-03</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/en/rapport-si-essec</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/rapport-si-essec"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/rapport-si-essec"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/rapport-si-essec"/>
+    <lastmod>2026-11-03</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/think-different-write-smarter</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/think-different-write-smarter"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/think-different-write-smarter"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/think-different-write-smarter"/>
+    <lastmod>2026-11-03</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/en/think-different-write-smarter</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/think-different-write-smarter"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/think-different-write-smarter"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/think-different-write-smarter"/>
+    <lastmod>2026-11-03</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/unsolicited-redesign-luko</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/unsolicited-redesign-luko"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/unsolicited-redesign-luko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/unsolicited-redesign-luko"/>
+    <lastmod>2026-11-03</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/en/unsolicited-redesign-luko</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/unsolicited-redesign-luko"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/unsolicited-redesign-luko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/unsolicited-redesign-luko"/>
+    <lastmod>2026-11-03</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/vitesse-vision</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/vitesse-vision"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/vitesse-vision"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/vitesse-vision"/>
+    <lastmod>2026-11-03</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/en/vitesse-vision</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/vitesse-vision"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/vitesse-vision"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/vitesse-vision"/>
+    <lastmod>2026-11-03</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/vous-navez-pas-besoin-dun-pm</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/vous-navez-pas-besoin-dun-pm"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/vous-navez-pas-besoin-dun-pm"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/vous-navez-pas-besoin-dun-pm"/>
+    <lastmod>2026-11-03</lastmod>
+  </url>
+  <url>
+    <loc>https://gildas.fyi/en/vous-navez-pas-besoin-dun-pm</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gildas.fyi/vous-navez-pas-besoin-dun-pm"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gildas.fyi/en/vous-navez-pas-besoin-dun-pm"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gildas.fyi/en/vous-navez-pas-besoin-dun-pm"/>
+    <lastmod>2026-11-03</lastmod>
   </url>
 </urlset>

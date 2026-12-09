@@ -26,3 +26,7 @@ Quand le contenu textuel change (expériences, paragraphes, sections) :
    ```
    Le serveur local doit tourner (`npx serve`) pour que le script fonctionne. Il clique le toggle contact pour révéler les infos avant impression.
 3. **Anti-spam** : les contacts (email, téléphone) sont obfusqués dans le HTML via `data-*` et révélés par JS au clic. Ne jamais mettre l'email ou le téléphone en clair dans le HTML.
+
+## Robots et LLM
+
+Après tout ajout, retrait ou changement de page : `python3 scripts/sitemap.py`, commité avec la page. Il refait `sitemap.xml` à partir des liens canoniques des pages et dit si `llms.txt` (écrit à la main) oublie une page française ; `--verifie` vérifie seulement.

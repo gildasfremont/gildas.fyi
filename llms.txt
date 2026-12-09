@@ -60,6 +60,9 @@ Outils construits avec Claude Code pour ses propres problèmes, chacun avec un d
 - Gmail et les états binaires — https://gildas.fyi/gmail-etats-binaires
 - De 'Think Different' à 'Write Smarter' — https://gildas.fyi/think-different-write-smarter
 - Vous n'avez pas besoin d'un Product Manager — https://gildas.fyi/vous-navez-pas-besoin-dun-pm
+- La conformité n'est pas une fonctionnalité — https://gildas.fyi/conformite-fonctionnalite
+- Vitesse et vision sont deux choses qui vont très bien ensemble — https://gildas.fyi/vitesse-vision
+- Rapport sur les SI de l'ESSEC (stage, 2010) — https://gildas.fyi/rapport-si-essec
 
 ## Formation
 - Le Wagon — Bootcamp développeur full-stack (Batch 30)
