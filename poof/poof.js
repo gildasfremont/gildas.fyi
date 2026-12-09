@@ -3,6 +3,7 @@
 // gildasfremont/poof (seul chemin des vidéos du site, l'effacé reconstruit par camera_suivie) : <id>_h.mp4 côte à côte,
 // <id>_v.mp4 en colonne pour les téléphones, et leur première image (<id>_h.jpg, <id>_v.jpg) pour l'attente.
 const POOF_VIDEOS = "/poof/videos/";
+// pourquoi : ce que montre le plan ; plus affiché (Gildas, 2026-12-09), il reste la description de la vidéo pour les lecteurs d'écran.
 const POOF_PLANS = [
   // Dans l'ordre choisi par Gildas (2026-12-09, DECISIONS.md) : les trois premiers sont ceux de /poof. Que des prises de vue drone.
   { id: "pre-monte", pexels: 13595914,
@@ -32,10 +33,10 @@ function poofPlans(zone, { combien = POOF_PLANS.length, lien = null } = {}) {
     plan.className = "plan";
     plan.id = p.id;
     const vues = `<div class="vues">
-        <video muted loop playsinline preload="none" poster="${POOF_VIDEOS}${p.id}${sens()}.jpg" aria-label="Le plan en trois vues : original, détouré, effacé"></video>
-        <span class="etiq e1">Original</span><span class="etiq e2">Détouré</span><span class="etiq e3">Effacé</span>
+        <video muted loop playsinline preload="none" poster="${POOF_VIDEOS}${p.id}${sens()}.jpg" aria-label="${p.pourquoi.replace(/<[^>]+>/g, "")} En trois étapes : prise, détourage, rendu."></video>
+        <span class="etiq e1">Prise</span><span class="etiq e2">Détourage</span><span class="etiq e3">Rendu</span>
       </div>`;
-    plan.innerHTML = (lien ? `<a href="${lien}#${p.id}">${vues}</a>` : vues) + `<p class="pourquoi">${p.pourquoi}</p>`;
+    plan.innerHTML = lien ? `<a href="${lien}#${p.id}">${vues}</a>` : vues;
     zone.appendChild(plan);
     const v = plan.querySelector("video");
     v.dataset.id = p.id;
