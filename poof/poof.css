@@ -33,17 +33,20 @@ h2 { font-size: clamp(24px, 3vw, 34px); line-height: 1.15; letter-spacing: -0.01
 .vues video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .etiq { position: absolute; font-size: 13px; color: #fff; background: rgba(20,21,24,.72); padding: 2px 8px; border-radius: 4px; pointer-events: none; top: 8px; }
 .etiq.e1 { left: 8px; } .etiq.e2 { left: calc(33.333% + 8px); } .etiq.e3 { left: calc(66.666% + 8px); }
-.pourquoi { margin: 12px 0 0; color: var(--doux); max-width: 70ch; }
+.pourquoi { margin: 12px 0 0; color: var(--doux); }
 .pourquoi b { color: var(--texte); font-weight: 600; }
-.pourquoi .source { font-size: 13px; white-space: nowrap; }
 @media (max-width: 640px) {
   .vues { aspect-ratio: 16 / 27; max-width: 480px; }
   .etiq.e1, .etiq.e2, .etiq.e3 { left: 8px; }
   .etiq.e2 { top: calc(33.333% + 8px); } .etiq.e3 { top: calc(66.666% + 8px); }
 }
 
-.encore { display: inline-block; margin: 0 0 8px; font-size: 18px; text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 2px; }
-.encore:hover { color: var(--accent); }
+/* Les liens du site restent neutres : le rose ne sert qu'à ce que fait poof (Gildas, 2026-12-09). */
+.encore { display: inline-block; margin: 0 0 8px; font-size: 18px; color: var(--doux); }
+.encore:hover { color: var(--texte); }
+.retour::before { content: "←"; font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; font-style: normal; font-weight: 400; font-size: 22px; margin-right: 10px; color: var(--doux); vertical-align: 3px; }
+.retour:hover::before { color: var(--texte); }
+.sans-titre { margin-top: 48px; }
 
 section { padding: 88px 0 0; }
 section p { color: var(--doux); margin: 0 0 12px; max-width: 62ch; }
@@ -76,8 +79,15 @@ footer { align-items: baseline; }
 /* Compatibilités : une carte par machine, le temps pour une minute de vidéo. */
 .machines { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--trait); border: 1px solid var(--trait); border-radius: 10px; overflow: hidden; margin: 24px 0 18px; padding: 0; list-style: none; }
 .machines li { background: var(--surface); padding: 18px 18px 16px; }
-.machines svg { width: 100%; max-width: 120px; height: auto; display: block; margin: 0 0 8px; fill: none; stroke: var(--doux); stroke-width: 2; stroke-linejoin: round; }
-.machines svg .ecran { stroke: var(--trait); }
+/* Dessins en perspective, tous à la même échelle (cotes d'Apple) : générés par un script, pas retouchés à la main. */
+.machines svg { width: 100%; max-width: 150px; height: auto; display: block; margin: 0 0 8px; fill: none; stroke: var(--doux); stroke-width: .7; stroke-linejoin: round; }
+.machines svg .plein { fill: #2c2d33; }
+.machines svg .ecran { fill: var(--ecran); stroke: #4a4b52; }
+.machines svg .touche { fill: #232429; stroke-width: .3; }
+.machines svg .fin { stroke-width: .45; }
+.machines svg .grille { stroke-width: .3; stroke-dasharray: .4 .5; }
+.machines svg .led { fill: var(--doux); stroke: none; }
+.machines .poof svg .plein { fill: #352531; }
 .machines .nom { color: var(--texte); font-weight: 600; margin: 0; }
 .machines .puce { font-size: 14px; margin: 0 0 12px; }
 .machines dl { margin: 0; display: grid; gap: 4px; }
