@@ -4,7 +4,7 @@
 // <id>_v.mp4 en colonne pour les téléphones, et leur première image (<id>_h.jpg, <id>_v.jpg) pour l'attente.
 const POOF_VIDEOS = "/poof/videos/";
 const POOF_PLANS = [
-  // Dans l'ordre choisi par Gildas (2026-12-09, DECISIONS.md) : les trois premiers sont ceux de /poof.
+  // Dans l'ordre choisi par Gildas (2026-12-09, DECISIONS.md) : les trois premiers sont ceux de /poof. Que des prises de vue drone.
   { id: "pre-monte", pexels: 13595914,
     pourquoi: "<b>Le drone monte à la verticale du pilote</b> : lui et son ombre partent, l'herbe reste d'un seul tenant." },
   { id: "jungle", pexels: 15953001,
@@ -15,20 +15,12 @@ const POOF_PLANS = [
     pourquoi: "<b>Une ombre nette sur du béton peint</b> : le pilote part avec son ombre, les lignes jaunes continuent sous lui." },
   { id: "barrage", pexels: 10577105,
     pourquoi: "<b>Deux personnes penchées sur une rambarde</b>, en plein soleil : la rambarde et l'herbe repassent derrière elles, leur matériel reste au sol." },
-  { id: "plage", pexels: 7624717,
-    pourquoi: "<b>L'homme au chapeau rouge croise le groupe</b> sur la plage : il part, les autres restent, la mer et le sable repassent derrière lui." },
-  { id: "ponton", pexels: 7624692,
-    pourquoi: "<b>Caméra à l'épaule, derrière un groupe</b> : la personne la plus proche part, la rambarde du ponton revient derrière elle." },
   { id: "crete", pexels: 3025612,
     pourquoi: "<b>Le drone décolle au milieu de l'équipe</b> : trois personnes et leurs ombres quittent la roche, le sac posé à leurs pieds reste." },
   { id: "falaise", pexels: 3025626,
     pourquoi: "<b>Un décor que la caméra ne voit jamais</b> : le drone recule, et plus de la moitié de ce que cachaient les deux personnes n'apparaît sur aucune image. Le sable et la roche y sont inventés." },
   { id: "route", pexels: 30694120,
     pourquoi: "<b>Le pilote adossé à sa voiture</b> : il part, la voiture reste entière pendant que le drone s'élève." },
-  { id: "sentier", pexels: 7624691,
-    pourquoi: "<b>On n'efface qu'une personne d'un groupe</b> : celle du fond, qui passe derrière les autres. Les autres restent." },
-  { id: "foret-proche", pexels: 7624696,
-    pourquoi: "<b>Un homme passe à un mètre de l'objectif</b> et cache la moitié de l'image : le groupe qu'il masquait revient entier, la forêt derrière aussi." },
 ];
 
 function poofPlans(zone, { combien = POOF_PLANS.length, lien = null } = {}) {
