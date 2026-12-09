@@ -59,9 +59,9 @@ section p b { color: var(--texte); font-weight: 600; }
 .duo video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .duo .etiq.d2 { left: calc(50% + 8px); } .duo .etiq.d1 { left: 8px; }
 /* Les logiciels où s'ouvre le calque : l'icône de chacun (poof/logos, tirées de leurs icônes d'application), puis son nom. */
-.outils { display: flex; flex-wrap: wrap; gap: 20px 32px; margin: 20px 0 0; padding: 0; list-style: none; }
-.outils li { display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--texte); }
-.outils img { width: 44px; height: 44px; object-fit: contain; display: block; }
+.outils { display: flex; flex-wrap: wrap; gap: 12px 28px; margin: 4px 0 0; padding: 0; list-style: none; }
+.outils li { display: flex; align-items: center; gap: 8px; font-size: 15px; color: var(--texte); }
+.outils img { width: 22px; height: 22px; object-fit: contain; display: block; }
 
 /* Le plan raté : trois chemins, trois coûts. */
 .roi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--trait); border: 1px solid var(--trait); border-radius: 10px; overflow: hidden; margin: 24px 0 18px; }
