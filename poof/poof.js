@@ -64,3 +64,41 @@ function poofPlans(zone, { combien = POOF_PLANS.length, lien = null } = {}) {
     }
   });
 }
+
+// La prise, le calque et le rendu côte à côte (en colonne sur téléphone), peints depuis une seule vidéo à trois vues
+// (calque_rendu.mp4 : prise | calque | rendu, 640 × 360 chacune) pour qu'ils restent synchrones. Sur le rendu, un curseur :
+// à sa gauche la prise, à sa droite le rendu.
+function poofTrio(el) {
+  const c = el.querySelector("canvas"), v = el.querySelector("video"), r = el.querySelector("input");
+  const ctx = c.getContext("2d");
+  const W = 640, H = 360;
+  const affiche = new Image();
+  affiche.src = v.src.replace(/\.mp4$/, ".jpg");
+  const etroit = matchMedia("(max-width: 640px)");
+  const place = (i) => (etroit.matches ? [0, i * H] : [i * W, 0]);
+  const taille = () => { [c.width, c.height] = etroit.matches ? [W, 3 * H] : [3 * W, H]; };
+  taille();
+  etroit.addEventListener("change", () => { taille(); peindre(); });
+  function peindre() {
+    const src = v.readyState >= 2 ? v : affiche.complete && affiche.naturalWidth ? affiche : null;
+    if (!src) return;
+    for (const i of [0, 1, 2]) { const [x, y] = place(i); ctx.drawImage(src, i * W, 0, W, H, x, y, W, H); }
+    const [x, y] = place(2), coupe = Math.round(W * r.value / 100);
+    if (coupe > 0) ctx.drawImage(src, 0, 0, coupe, H, x, y, coupe, H);
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(x + coupe - 1, y, 2, H);
+    ctx.beginPath(); ctx.arc(x + coupe, y + H / 2, 15, 0, 2 * Math.PI); ctx.fill();
+    ctx.fillStyle = "#141518"; ctx.beginPath();
+    ctx.moveTo(x + coupe - 3, y + H / 2 - 6); ctx.lineTo(x + coupe - 9, y + H / 2); ctx.lineTo(x + coupe - 3, y + H / 2 + 6);
+    ctx.moveTo(x + coupe + 3, y + H / 2 - 6); ctx.lineTo(x + coupe + 9, y + H / 2); ctx.lineTo(x + coupe + 3, y + H / 2 + 6);
+    ctx.fill();
+  }
+  affiche.onload = peindre;
+  r.addEventListener("input", peindre);
+  let visible = false;
+  const boucle = () => { if (!visible) return; peindre(); requestAnimationFrame(boucle); };
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    if (visible) { v.play().catch(() => {}); requestAnimationFrame(boucle); } else v.pause();
+  }, { rootMargin: "200px 0px" }).observe(el);
+}
