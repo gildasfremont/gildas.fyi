@@ -63,9 +63,11 @@
 <section>
   <h2>Un calque à poser au-dessus du rush</h2>
   <p><span class="marque">poof!</span> rend une vidéo ProRes 4444 avec transparence, de la durée du plan, qui ne contient que le décor à la place de l'équipe. On la pose sur la piste au-dessus du rush, au même point d'entrée, et on la coupe, la retouche ou la retire là où on n'en veut pas.</p>
-  <div class="duo">
-    <video src="/poof/videos/calque.mp4" poster="/poof/videos/calque.jpg" autoplay muted loop playsinline preload="metadata" aria-label="La prise et le calque livré, côte à côte"></video>
-    <span class="etiq d1">Prise</span><span class="etiq d2">Calque</span>
+  <div class="trio" id="trio">
+    <canvas width="1920" height="360" role="img" aria-label="La prise, le calque livré, et le rendu, avec un curseur pour comparer avant et après"></canvas>
+    <video src="/poof/videos/calque_rendu.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+    <span class="etiq t1">Prise</span><span class="etiq t2">Calque</span><span class="etiq t3">Rendu</span>
+    <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Comparer avant et après">
   </div>
   <ul class="outils">
     <li><img src="/poof/logos/premiere-pro.png" alt="" width="22" height="22" loading="lazy">Premiere Pro</li>
@@ -102,6 +104,7 @@
 
 </div>
 <script src="/poof/poof.js"></script>
-<script>poofPlans(document.getElementById("plans"), { combien: 3, lien: "/poof/videos" });</script>
+<script>poofTrio(document.getElementById("trio"));
+poofPlans(document.getElementById("plans"), { combien: 3, lien: "/poof/videos" });</script>
 </body>
 </html>

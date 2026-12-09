@@ -55,9 +55,18 @@ section p { color: var(--doux); margin: 0 0 12px; max-width: 62ch; }
 section p b { color: var(--texte); font-weight: 600; }
 
 /* Le calque : l'original et le calque livré côte à côte. */
-.duo { position: relative; aspect-ratio: 32 / 9; background: var(--ecran); border-radius: 8px; overflow: hidden; margin: 22px 0 20px; }
-.duo video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.duo .etiq.d2 { left: calc(50% + 8px); } .duo .etiq.d1 { left: 8px; }
+/* Prise, calque, rendu : une vidéo à trois vues (calque_rendu.mp4) peinte dans un canvas ; sur le rendu, un curseur avant/après. */
+.trio { position: relative; background: var(--ecran); border-radius: 8px; overflow: hidden; margin: 22px 0 20px; }
+.trio canvas { display: block; width: 100%; height: auto; aspect-ratio: 48 / 9; }
+.trio video { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.trio .etiq.t1 { left: 8px; } .trio .etiq.t2 { left: calc(33.333% + 8px); } .trio .etiq.t3 { left: auto; right: 8px; }
+.trio input { position: absolute; top: 0; left: 66.666%; width: 33.334%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+@media (max-width: 640px) {
+  .trio { max-width: 480px; }
+  .trio canvas { aspect-ratio: 16 / 27; }
+  .trio .etiq.t2 { left: 8px; top: calc(33.333% + 8px); } .trio .etiq.t3 { top: calc(66.666% + 8px); }
+  .trio input { top: 66.666%; left: 0; width: 100%; height: 33.334%; }
+}
 /* Les logiciels où s'ouvre le calque : l'icône de chacun (poof/logos, tirées de leurs icônes d'application), puis son nom. */
 .outils { display: flex; flex-wrap: wrap; gap: 12px 28px; margin: 4px 0 0; padding: 0; list-style: none; }
 .outils li { display: flex; align-items: center; gap: 8px; font-size: 15px; color: var(--texte); }
