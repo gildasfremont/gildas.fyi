@@ -58,8 +58,10 @@ section p b { color: var(--texte); font-weight: 600; }
 .duo { position: relative; aspect-ratio: 32 / 9; background: var(--ecran); border-radius: 8px; overflow: hidden; margin: 22px 0 20px; }
 .duo video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .duo .etiq.d2 { left: calc(50% + 8px); } .duo .etiq.d1 { left: 8px; }
-.outils { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
-.outils li { border: 1px solid var(--trait); border-radius: 999px; padding: 4px 12px; font-size: 15px; color: var(--texte); }
+/* Les logiciels où s'ouvre le calque : l'icône de chacun (poof/logos, tirées de leurs icônes d'application), puis son nom. */
+.outils { display: flex; flex-wrap: wrap; gap: 20px 32px; margin: 20px 0 0; padding: 0; list-style: none; }
+.outils li { display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--texte); }
+.outils img { width: 44px; height: 44px; object-fit: contain; display: block; }
 
 /* Le plan raté : trois chemins, trois coûts. */
 .roi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--trait); border: 1px solid var(--trait); border-radius: 10px; overflow: hidden; margin: 24px 0 18px; }
@@ -76,7 +78,6 @@ footer { margin: 110px 0 0; padding: 24px 0 44px; border-top: 1px solid var(--tr
 footer a { color: var(--texte); }
 footer { align-items: baseline; }
 .logo-pied { font-size: 20px; margin-right: 4px; }
-.local h2 { color: var(--accent); }
 
 /* Compatibilités : une carte par machine, le temps pour une minute de vidéo. */
 .machines { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--trait); border: 1px solid var(--trait); border-radius: 10px; overflow: hidden; margin: 24px 0 18px; padding: 0; list-style: none; }
