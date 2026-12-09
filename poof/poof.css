@@ -67,7 +67,7 @@ section p b { color: var(--texte); font-weight: 600; }
 .roi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--trait); border: 1px solid var(--trait); border-radius: 10px; overflow: hidden; margin: 24px 0 18px; }
 .roi > div { background: var(--surface); padding: 22px 22px 20px; }
 .roi .quoi { font-size: 15px; color: var(--doux); margin: 0 0 6px; }
-.roi .combien { font-size: clamp(24px, 2.6vw, 32px); line-height: 1.15; letter-spacing: -0.015em; margin: 0 0 10px; }
+.roi .combien { font-size: clamp(24px, 2.6vw, 32px); line-height: 1.15; letter-spacing: -0.015em; margin: 0; }
 .roi .detail { font-size: 15px; color: var(--doux); margin: 0; }
 .roi .poof { background: #2d1f29; }
 .roi .poof .combien { color: var(--accent); }
