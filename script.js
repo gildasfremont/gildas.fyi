@@ -177,10 +177,18 @@
     glow.className='topbar-glow';
     topbar.appendChild(glow);
     var lastColor=null;
+    var els=document.querySelectorAll('[style*="--glow"]');
+    var pending=false;
+    // Computed only when the page scrolls or resizes, at most once per frame: nothing runs while idle.
+    function schedule(){
+      if(pending)return;
+      pending=true;
+      requestAnimationFrame(update);
+    }
     function update(){
+      pending=false;
       var barBottom=topbar.getBoundingClientRect().bottom;
       var hit=null;
-      var els=document.querySelectorAll('[style*="--glow"]');
       for(var i=0;i<els.length;i++){
         var r=els[i].getBoundingClientRect();
         if(r.top<barBottom&&r.bottom>0){hit=els[i];break;}
@@ -195,8 +203,9 @@
           glow.style.opacity='0';
         }
       }
-      requestAnimationFrame(update);
     }
+    window.addEventListener('scroll',schedule,{passive:true});
+    window.addEventListener('resize',schedule,{passive:true});
     update();
   })();
 
