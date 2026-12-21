@@ -152,6 +152,16 @@
       "source": "/vous-navez-pas-besoin-dun-pm-en",
       "destination": "/en/vous-navez-pas-besoin-dun-pm",
       "permanent": true
+    },
+    {
+      "source": "/cv-gildas-fremont.pdf",
+      "destination": "https://docs.google.com/document/d/1ywIqCIToD2vo0R45IOahxRnZYy8nQ1vjPQj2y5G1Las",
+      "permanent": false
+    },
+    {
+      "source": "/resume-gildas-fremont.pdf",
+      "destination": "https://docs.google.com/document/d/1CaqoXJhhK2mX6MmHdJ4xkK9RpFT6C_kuuoCI9r6vhF4",
+      "permanent": false
     }
   ],
   "headers": [

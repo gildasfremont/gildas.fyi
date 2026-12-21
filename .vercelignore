@@ -3,7 +3,6 @@
 /context
 /CLAUDE.md
 /ecriture.skill
-/generate-pdf.mjs
 /generate-og.mjs
 /.env*
 /partage
