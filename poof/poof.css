@@ -1,0 +1,113 @@
+/* poof : styles communs à la page d'accueil (/poof) et à la page de toutes les vidéos (/poof/videos). */
+@font-face {
+  font-family: "Cal Sans UI";
+  src: url("/CalSansUI-Variable.woff2") format("woff2-variations");
+  font-weight: 300 700;
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --fond: #1d1e22; --surface: #26272c; --trait: #34353b; --texte: #e9e9ec; --doux: #a5a6ad;
+  --accent: #ff28aa; --ecran: #141518;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { background: var(--fond); color: var(--texte); }
+body { margin: 0; font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; overflow-x: clip; }
+a { color: inherit; }
+.page { max-width: 1200px; margin: 0 auto; padding: 0 max(4vw, 16px); }
+
+.tete { display: flex; align-items: baseline; justify-content: space-between; padding: 22px 0 0; }
+.logo { font-family: "Cal Sans UI", "Helvetica Neue", Arial, sans-serif; font-weight: 700; font-style: italic;
+  font-size: 30px; letter-spacing: -0.03em; text-decoration: none; line-height: 1; }
+.marque { font-family: "Cal Sans UI", "Helvetica Neue", Arial, sans-serif; font-weight: 700; font-style: italic; letter-spacing: -0.03em; white-space: nowrap; }
+.tete nav a { color: var(--doux); font-size: 15px; text-decoration: none; }
+.tete nav a:hover { color: var(--texte); }
+
+h1 { font-size: clamp(44px, 8.4vw, 112px); line-height: 1; letter-spacing: -0.03em; margin: 64px 0 20px; max-width: 22ch; text-wrap: balance; }
+.sous-titre { font-size: clamp(19px, 1.9vw, 24px); line-height: 1.4; color: var(--doux); margin: 0 0 48px; max-width: 60ch; text-wrap: balance; }
+h2 { font-size: clamp(24px, 3vw, 34px); line-height: 1.15; letter-spacing: -0.015em; margin: 0 0 14px; text-wrap: balance; max-width: 24ch; }
+
+/* Un plan : la vidéo en trois vues côte à côte (en colonne sur téléphone), puis pourquoi on la montre. */
+.plan { margin: 0 0 20px; }
+.plan > a { display: block; text-decoration: none; }
+.vues { position: relative; aspect-ratio: 16 / 3; background: var(--ecran); border-radius: 8px; overflow: hidden; }
+.vues video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.etiq { position: absolute; font-size: 13px; color: #fff; background: rgba(20,21,24,.72); padding: 2px 8px; border-radius: 4px; pointer-events: none; top: 8px; }
+.etiq.e1 { left: 8px; } .etiq.e2 { left: calc(33.333% + 8px); } .etiq.e3 { left: calc(66.666% + 8px); }
+/* Les étapes ne s'affichent que sur le premier plan et au survol (Gildas, 2026-12-09). */
+.plan .etiq { opacity: 0; transition: opacity .2s; }
+.plan:first-child .etiq, .plan:hover .etiq { opacity: 1; }
+@media (max-width: 640px) {
+  .vues { aspect-ratio: 16 / 27; max-width: 480px; }
+  .etiq.e1, .etiq.e2, .etiq.e3 { left: 8px; }
+  .etiq.e2 { top: calc(33.333% + 8px); } .etiq.e3 { top: calc(66.666% + 8px); }
+}
+
+/* Les liens du site restent neutres : le rose ne sert qu'à ce que fait poof (Gildas, 2026-12-09). */
+.encore { display: inline-block; margin: 0 0 8px; font-size: 18px; color: var(--doux); }
+.encore:hover { color: var(--texte); }
+.retour::before { content: "←"; font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; font-style: normal; font-weight: 400; font-size: 22px; margin-right: 10px; color: var(--doux); vertical-align: 3px; }
+.retour:hover::before { color: var(--texte); }
+.sans-titre { margin-top: 48px; }
+
+section { padding: 88px 0 0; }
+section p { color: var(--doux); margin: 0 0 12px; max-width: 62ch; }
+section p b { color: var(--texte); font-weight: 600; }
+
+/* Le calque : l'original et le calque livré côte à côte. */
+/* Prise, calque, rendu : une vidéo à trois vues (calque_rendu.mp4) peinte dans un canvas ; sur le rendu, un curseur avant/après. */
+.trio { position: relative; background: var(--ecran); border-radius: 8px; overflow: hidden; margin: 22px 0 20px; }
+.trio canvas { display: block; width: 100%; height: auto; aspect-ratio: 48 / 9; }
+.trio video { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.trio .etiq.t1 { left: 8px; } .trio .etiq.t2 { left: calc(33.333% + 8px); } .trio .etiq.t3 { left: auto; right: 8px; }
+.trio input { position: absolute; top: 0; left: 66.666%; width: 33.334%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+@media (max-width: 640px) {
+  .trio { max-width: 480px; }
+  .trio canvas { aspect-ratio: 16 / 27; }
+  .trio .etiq.t2 { left: 8px; top: calc(33.333% + 8px); } .trio .etiq.t3 { top: calc(66.666% + 8px); }
+  .trio input { top: 66.666%; left: 0; width: 100%; height: 33.334%; }
+}
+/* Les logiciels où s'ouvre le calque : l'icône de chacun (poof/logos, tirées de leurs icônes d'application), puis son nom. */
+.outils { display: flex; flex-wrap: wrap; gap: 12px 28px; margin: 4px 0 0; padding: 0; list-style: none; }
+.outils li { display: flex; align-items: center; gap: 8px; font-size: 15px; color: var(--texte); }
+.outils img { width: 22px; height: 22px; object-fit: contain; display: block; }
+
+/* Le plan raté : trois chemins, trois coûts. */
+.roi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--trait); border: 1px solid var(--trait); border-radius: 10px; overflow: hidden; margin: 24px 0 18px; }
+.roi > div { background: var(--surface); padding: 22px 22px 20px; }
+.roi .question { grid-column: 1 / -1; background: var(--surface); margin: 0; padding: 18px 22px; color: var(--texte); font-size: 17px; max-width: none; }
+.roi .quoi { font-size: 15px; color: var(--doux); margin: 0 0 6px; }
+.roi .combien { font-size: clamp(24px, 2.6vw, 32px); line-height: 1.15; letter-spacing: -0.015em; margin: 0; }
+.roi .detail { font-size: 15px; color: var(--doux); margin: 0; }
+.roi .poof { background: #2d1f29; }
+.roi .poof .combien { color: var(--accent); }
+.note { font-size: 14px; }
+@media (max-width: 760px) { .roi { grid-template-columns: 1fr; } }
+
+footer { margin: 110px 0 0; padding: 24px 0 44px; border-top: 1px solid var(--trait); color: var(--doux); font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: space-between; }
+footer a { color: var(--texte); }
+footer { align-items: baseline; }
+.logo-pied { font-size: 20px; margin-right: 4px; }
+
+/* Compatibilités : une carte par machine, le temps pour une minute de vidéo. */
+.machines { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--trait); border: 1px solid var(--trait); border-radius: 10px; overflow: hidden; margin: 24px 0 18px; padding: 0; list-style: none; }
+.machines li { background: var(--surface); padding: 18px 18px 16px; }
+/* Dessins en perspective, tous à la même échelle (cotes d'Apple) : générés par un script, pas retouchés à la main. */
+.machines svg { width: 100%; max-width: 150px; height: auto; display: block; margin: 0 0 8px; fill: none; stroke: var(--doux); stroke-width: .7; stroke-linejoin: round; }
+.machines svg .plein { fill: #2c2d33; }
+.machines svg .ecran { fill: var(--ecran); stroke: #4a4b52; }
+.machines svg .touche { fill: #232429; stroke-width: .3; }
+.machines svg .fin { stroke-width: .45; }
+.machines svg .grille { stroke-width: .3; stroke-dasharray: .4 .5; }
+.machines svg .led { fill: var(--doux); stroke: none; }
+.machines .poof svg .plein { fill: #352531; }
+.machines .nom { color: var(--texte); font-weight: 600; margin: 0; }
+.machines .puce { font-size: 14px; margin: 0 0 12px; }
+.machines dl { margin: 0; display: grid; gap: 4px; }
+.machines dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.machines dt { font-size: 13px; color: var(--doux); }
+.machines dd { margin: 0; font-size: 20px; letter-spacing: -0.01em; }
+.machines .poof { background: #2d1f29; }
+.machines .poof dd { color: var(--accent); }
+@media (max-width: 960px) { .machines { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 560px) { .machines { grid-template-columns: 1fr 1fr; } .machines li:last-child { grid-column: span 2; } }
