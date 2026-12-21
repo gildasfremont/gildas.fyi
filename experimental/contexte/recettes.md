@@ -2,7 +2,7 @@
 
 Projet expérimental de Gildas Frémont, directeur produit freelance (https://gildas.fyi).
 Page publique : https://gildas.fyi/experimental/recettes
-App en ligne : https://recettes-gilt.vercel.app
+App en ligne : https://recettes.gildas.fyi
 Statut : en ligne depuis le 30 juin 2026. Dépôt privé.
 Écrit avec Claude Code.
 Version anglaise : https://gildas.fyi/en/experimental/context/recettes.md
@@ -62,4 +62,4 @@ Plats (recherche, filtres), Recette (profils réglables en place, boissons, dess
 
 ## Captures
 
-Les captures de la page publique viennent de https://recettes-gilt.vercel.app avec les profils par défaut.
+Les captures de la page publique viennent de https://recettes.gildas.fyi avec les profils par défaut.

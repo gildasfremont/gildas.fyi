@@ -2,7 +2,7 @@
 
 An experimental project by Gildas Frémont, freelance product director (https://gildas.fyi).
 Public page: https://gildas.fyi/en/experimental/recettes
-Live app (in French): https://recettes-gilt.vercel.app
+Live app (in French): https://recettes.gildas.fyi
 Status: online since June 30, 2026. Private repository.
 Built with Claude Code.
 French version of this write-up: https://gildas.fyi/experimental/contexte/recettes.md
@@ -64,4 +64,4 @@ Dishes (search, filters), Recipe (profiles adjustable in place, drinks, dessert 
 
 ## Screenshots
 
-The screenshots on the public page come from https://recettes-gilt.vercel.app with the default profiles.
+The screenshots on the public page come from https://recettes.gildas.fyi with the default profiles.

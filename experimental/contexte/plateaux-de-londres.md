@@ -2,7 +2,7 @@
 
 Projet expérimental de Gildas Frémont, directeur produit freelance (https://gildas.fyi).
 Page publique : https://gildas.fyi/experimental/plateaux-de-londres
-Le site : https://plateaux-de-londres.vercel.app
+Le site : https://plateaux.gildas.fyi
 Statut : en ligne depuis le 12 novembre 2026. Dépôt privé.
 Écrit avec Claude Code (commits co-signés par Claude).
 Version anglaise : https://gildas.fyi/en/experimental/context/plateaux-de-londres.md

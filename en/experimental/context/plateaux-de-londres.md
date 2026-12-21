@@ -2,7 +2,7 @@
 
 An experimental project by Gildas Frémont, freelance product director (https://gildas.fyi).
 Public page: https://gildas.fyi/en/experimental/plateaux-de-londres
-The site (in French): https://plateaux-de-londres.vercel.app
+The site (in French): https://plateaux.gildas.fyi
 Status: live since November 12, 2026. Private repository.
 Built with Claude Code (commits co-signed by Claude).
 French version of this write-up: https://gildas.fyi/experimental/contexte/plateaux-de-londres.md

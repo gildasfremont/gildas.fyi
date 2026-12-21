@@ -6,3 +6,5 @@
 /generate-pdf.mjs
 /generate-og.mjs
 /.env*
+/partage
+/partager.mjs

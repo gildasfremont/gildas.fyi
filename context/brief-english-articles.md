@@ -209,7 +209,7 @@ Signature : **Gildas Frémont.**
 
 ### etude-de-cas-luko-en.html
 - Les légendes des figures doivent être traduites
-- Le lien "Voir le redesign →" garde l'URL du prototype (dist-neon-delta-32.vercel.app/)
+- Le lien "Voir le redesign →" garde l'URL du prototype (luko.gildas.fyi)
 
 ### think-different-write-smarter-en.html
 - Le tweet de Mike Kobach est déjà en anglais, le conserver tel quel
