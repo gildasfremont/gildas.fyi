@@ -38,13 +38,13 @@
     </header>
 
     <div class="article-body">
-      <h2>L'impersonation</h2>
+      <h2>Impersonation</h2>
 
       <p>Le terme vient de l'anglais to impersonate&nbsp;: se faire passer pour quelqu'un d'autre, endosser son identité. En informatique, le mot a pris un sens technique précis dans les années 90, d'abord chez Microsoft avec Windows NT. Quand un processus système avait besoin d'exécuter une opération avec les droits d'un utilisateur donné, il «&nbsp;impersonnait&nbsp;» cet utilisateur, c'est-à-dire qu'il empruntait temporairement son contexte de sécurité sans pour autant devenir cet utilisateur. Le mécanisme servait au debug, à l'administration, aux tests de permissions. L'idée fondamentale est celle d'une délégation temporaire et traçable&nbsp;: on agit dans le contexte de quelqu'un d'autre, mais l'action reste attribuée à celui qui l'a initiée.</p>
 
       <p>Chez Lucca, éditeur de logiciels RH en SaaS, le concept a été transposé de l'infrastructure système vers l'interface utilisateur. Quand un administrateur ou un manager doit intervenir dans la vue d'un collaborateur (saisir ses congés, vérifier ses compteurs, ajuster un paramètre), il «&nbsp;impersonne&nbsp;» ce collaborateur. Il voit son écran, avec ses données, dans son contexte, mais chaque action qu'il effectue reste tracée sous sa propre identité. C'est cette transposition, de mécanisme système à pattern d'interface, qui fait tout l'intérêt du concept pour la conception logicielle.</p>
 
-      <h2>Ce que l'impersonation résout</h2>
+      <h2>Problème résolu par l'impersonation</h2>
 
       <p>Dans les logiciels B2E (ceux qu'on déploie pour les collaborateurs d'une entreprise, pas pour des clients externes), il existe une catégorie de fonctionnalités qu'on pourrait qualifier de structurantes. Ce ne sont pas des features au sens habituel du terme, avec un périmètre fonctionnel net et un ticket Jira associé. Ce sont des mécanismes transversaux qui, une fois posés, contraignent la forme de tout ce qui vient après&nbsp;: la navigation, le nommage des vues, le modèle de permissions, la traçabilité des actions. L'impersonation en fait partie.</p>
 
@@ -54,7 +54,7 @@
 
       <p>Concrètement, dans l'interface, ça prend la forme d'un sélecteur de collaborateur intégré à la vue principale. Quand un manager sélectionne un membre de son équipe, l'interface se reformate pour afficher ce que ce collaborateur voit, avec ses données, son contexte. Les actions effectuées dans ce mode sont attribuées à l'imitateur, pas à l'imité, ce qui préserve l'audit trail. Il n'y a qu'une seule vue à maintenir.</p>
 
-      <h2>La contrainte créatrice</h2>
+      <h2>Contrainte créatrice</h2>
 
       <p>Ce qui rend l'impersonation intéressante d'un point de vue conception, ce n'est pas le mécanisme en lui-même (un dropdown et un changement de contexte, techniquement c'est banal). C'est l'ensemble des contraintes qu'elle impose au reste du logiciel, et qui finissent par en améliorer la cohérence.</p>
 
@@ -70,7 +70,7 @@
 
       <p>Ce qui m'a conduit à formaliser ce pattern sous la forme contexte-problème-forces-solution-conséquences, c'est ce constat&nbsp;: chez Lucca, l'impersonation avait structuré la première génération de produits mais le savoir s'était perdu. Les équipes utilisaient le mot sans en comprendre les implications architecturales. La formalisation n'a pas pour but de figer un mécanisme mais de rendre explicites les forces en jeu pour que les décisions de conception restent cohérentes quand les équipes grandissent et que la mémoire institutionnelle se dissout.</p>
 
-      <h2>Ce qu'on peut en tirer au-delà de Lucca</h2>
+      <h2>Application au-delà de Lucca</h2>
 
       <p>L'impersonation n'est pas spécifique aux logiciels RH. Tout logiciel B2B ou B2E dans lequel plusieurs niveaux de rôles interagissent avec les mêmes données se pose la même question&nbsp;: est-ce qu'on duplique les vues par rôle, ou est-ce qu'on construit un mécanisme de changement de contexte&nbsp;? La réponse dépend de la complexité du modèle de permissions et du nombre de vues concernées, mais la pente naturelle, dupliquer, est presque toujours la mauvaise.</p>
 
