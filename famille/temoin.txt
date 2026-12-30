@@ -1,0 +1,1 @@
+Fichier témoin de scripts/porte.sh : lu sans mot de passe, il prouve que la porte de /famille fuit.

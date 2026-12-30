@@ -33,6 +33,8 @@ Quand le contenu textuel change (expériences, paragraphes, sections) :
 
 Tout ce qui est sous `/famille` (pages, images, scripts) demande un mot de passe : `middleware.js` répond avant les fichiers. Le mot de passe est dans la variable `FAMILLE_MOT_DE_PASSE` du projet Vercel `site-perso`, jamais dans le dépôt ; sans elle, rien ne s'ouvre. Majuscules et espaces ne comptent pas. Un appareil reste ouvert 365 jours (`COOKIE_JOURS`) ; changer le mot de passe les ferme tous, au déploiement suivant.
 
+Après tout changement de `middleware.js`, une fois en ligne : `scripts/porte.sh`. Il essaie d'ouvrir `famille/temoin.txt` sans mot de passe par des adresses déguisées, et ne doit trouver aucune fuite.
+
 Une page de famille n'entre au dépôt que s'il est privé (`gh api repos/gildasfremont/gildas.fyi --jq .private` répond `true`) : dans un dépôt public, le mot de passe ne protège rien. Elle n'a ni lien canonique, ni pied de page, ni version anglaise, et n'est citée ni dans `sitemap.xml` ni dans `llms.txt`. Ses notes vont dans un `CLAUDE.md` à côté d'elle, que `.vercelignore` garde hors du site.
 
 ## Robots et LLM

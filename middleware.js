@@ -2,14 +2,16 @@
 // Une réécriture de vercel.json sur « / » ne s'applique jamais : Vercel sert d'abord index.html, qui existe.
 // Le middleware, lui, passe avant les fichiers. Sur ce domaine, les anciennes adresses en /poof renvoient
 // à l'adresse sans /poof (Gildas, 2026-12-09) ; les fichiers (/poof/poof.css, les vidéos) restent servis tels quels.
-export const config = { matcher: ['/famille', '/famille/:path*', '/', '/videos', '/videos/', '/poof', '/poof/', '/poof/videos', '/poof/videos/'] };
+export const config = { matcher: ['/famille', '/famille/:path*', '/(.*%.*)', '/', '/videos', '/videos/', '/poof', '/poof/', '/poof/videos', '/poof/videos/'] };
 
 const PAGES = { '/': '/poof', '/videos': '/poof/videos', '/videos/': '/poof/videos' };
 
 export default function middleware(request) {
   const url = new URL(request.url);
-  if (/^\/famille(\/|$)/.test(url.pathname)) return famille(request, url);
-  if (url.hostname !== 'poof.gildas.fyi') return;
+  const chemin = decode(url.pathname);
+  if (chemin === null) return new Response('Adresse illisible', { status: 400 });
+  if (/^[\\/]+famille([\\/]|$)/i.test(chemin)) return famille(request, url);
+  if (url.hostname !== 'poof.gildas.fyi' || url.pathname.includes('%')) return;
   if (url.pathname.startsWith('/poof')) {
     const propre = new URL(request.url);
     propre.pathname = url.pathname.slice(5).replace(/\/$/, '') || '/';
@@ -22,6 +24,15 @@ export default function middleware(request) {
 // Sans cette variable, rien ne s'ouvre. Majuscules et espaces ne comptent pas : un téléphone en ajoute tout seul.
 // Le cookie est une empreinte du mot de passe : changer le mot de passe ferme tous les appareils.
 const COOKIE_JOURS = 365;
+
+// Vercel sert /%66amille comme /famille, mais compare les adresses du matcher sans les décoder. D'où '/(.*%.*)' dans
+// le matcher, et ce décodage : sans eux, une adresse encodée ouvre les pages sans mot de passe (scripts/porte.sh).
+function decode(chemin) {
+  try {
+    for (let i = 0; i < 5 && chemin.includes('%'); i++) chemin = decodeURIComponent(chemin);
+    return chemin.includes('%') ? null : chemin;
+  } catch { return null; }
+}
 
 async function empreinte(motDePasse) {
   const octets = (texte) => new TextEncoder().encode(texte);
