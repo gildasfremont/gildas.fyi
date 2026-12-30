@@ -29,6 +29,12 @@ Quand le contenu textuel change (expériences, paragraphes, sections) :
    `node partager.mjs --verifier` dit quelles pages ont un pied qui a divergé. Une nouvelle page reçoit le pied si elle a un `<footer id="contact">` : y mettre n'importe quel pied puis lancer le script. La langue vient du `<html lang>` de la page, pas de son dossier (les articles anglais sont dans `articles/*-en.html`).
 3. **Anti-spam** : les contacts (email, téléphone) sont obfusqués dans le HTML via `data-*` et révélés par JS au clic. Ne jamais mettre l'email ou le téléphone en clair dans le HTML.
 
+## `/famille`, derrière un mot de passe
+
+Tout ce qui est sous `/famille` (pages, images, scripts) demande un mot de passe : `middleware.js` répond avant les fichiers. Le mot de passe est dans la variable `FAMILLE_MOT_DE_PASSE` du projet Vercel `site-perso`, jamais dans le dépôt ; sans elle, rien ne s'ouvre. Majuscules et espaces ne comptent pas. Un appareil reste ouvert 365 jours (`COOKIE_JOURS`) ; changer le mot de passe les ferme tous, au déploiement suivant.
+
+Une page de famille n'entre au dépôt que s'il est privé (`gh api repos/gildasfremont/gildas.fyi --jq .private` répond `true`) : dans un dépôt public, le mot de passe ne protège rien. Elle n'a ni lien canonique, ni pied de page, ni version anglaise, et n'est citée ni dans `sitemap.xml` ni dans `llms.txt`. Ses notes vont dans un `CLAUDE.md` à côté d'elle, que `.vercelignore` garde hors du site.
+
 ## Robots et LLM
 
 Après tout ajout, retrait ou changement de page : `python3 scripts/sitemap.py`, commité avec la page. Il refait `sitemap.xml` à partir des liens canoniques des pages et dit si `llms.txt` (écrit à la main) oublie une page française ; `--verifie` vérifie seulement.

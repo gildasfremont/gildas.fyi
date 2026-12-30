@@ -7,3 +7,4 @@
 /.env*
 /partage
 /partager.mjs
+/famille/**/CLAUDE.md
