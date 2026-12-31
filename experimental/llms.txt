@@ -16,6 +16,7 @@ Version anglaise de cet index : https://gildas.fyi/en/experimental/llms.txt
 
 ## Prototypes
 
+- [Düppel](https://duppel.gildas.fyi) : voir et tester une application Mac depuis un navigateur, sans Mac ; l'outil répond à la place de l'application avec les réponses notées sur le Mac. Python et MCP, décembre 2026.
 - [Planchettes](https://gildas.fyi/experimental/contexte/planchettes.md) : faire d'une image une construction en planchettes de bois et sa notice sans texte pour un enfant de cinq ans ; Claude invente, un programme vérifie que ça tient et dessine. Python et MCP, novembre 2026.
 - [Swisser](https://gildas.fyi/experimental/contexte/swisser.md) : régler la typographie d'une page à partir de ce qu'on voit, en tirant la ligne qui marque la moyenne des fins de ligne. Prototype, juin 2026.
 - [Campagne](https://gildas.fyi/experimental/contexte/campagne.md) : voir combien de couchages sont pris chaque nuit dans une maison de famille. Next.js, avril 2026.

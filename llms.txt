@@ -47,6 +47,7 @@ Outils construits avec Claude Code pour ses propres problèmes, chacun avec un d
 - Recherche d'emploi tenue par Claude : https://gildas.fyi/experimental/contexte/recherche-emploi.md
 - Futurun, comptes et runway : https://gildas.fyi/experimental/contexte/futurun.md
 - Recettes, portions par profil : https://gildas.fyi/experimental/contexte/recettes.md
+- Düppel, voir et tester une application Mac sans Mac : https://duppel.gildas.fyi
 - Swisser, typographie par une ligne : https://gildas.fyi/experimental/contexte/swisser.md
 - Campagne, calendrier des couchages : https://gildas.fyi/experimental/contexte/campagne.md
 - Commentaire, annotation vocale avec une IA : https://gildas.fyi/experimental/contexte/commentaire.md
